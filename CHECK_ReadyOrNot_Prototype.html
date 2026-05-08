@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<!-- saved from url=(0074)file:///Users/khaledelsokkary/Downloads/CHECK_ReadyOrNot_Prototype_v2.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHECK® Ready or Not — Product Prototype</title>
+<style>
+/* ═══════════════════════════════════════════════
+   RESET & TOKENS
+═══════════════════════════════════════════════ */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0B1E3D;--navy2:#0f2347;--navy3:#162e5a;
+  --accent:#00C9A7;--a2:#0097FF;
+  --amber:#F59E0B;--red:#EF4444;--green:#22C55E;--purple:#8B5CF6;--coral:#F97316;
+  --bd:rgba(255,255,255,.08);--bd2:rgba(255,255,255,.15);
+  --t:#E8EDF5;--t2:#94A3B8;--t3:#64748B;
+  --c:rgba(255,255,255,.04);--c2:rgba(255,255,255,.07);
+  --sb:220px;--tb:52px;
+}
+body{font-family:"Segoe UI",system-ui,sans-serif;background:var(--navy);color:var(--t);font-size:13px;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+
+/* ═══════════ SCREENS ═══════════ */
+.screen{display:none;flex-direction:column;height:100vh}
+.screen.active{display:flex}
+
+/* ═══════════════════════════════════════════════
+   LOGIN SCREEN
+═══════════════════════════════════════════════ */
+#s-login{align-items:center;justify-content:center;background:radial-gradient(ellipse at 30% 40%,rgba(0,201,167,.12),transparent 60%),radial-gradient(ellipse at 70% 70%,rgba(0,151,255,.09),transparent 60%)}
+.login-box{width:380px;background:var(--c2);border:1px solid var(--bd2);border-radius:16px;padding:36px 32px}
+.login-logo{display:flex;align-items:center;gap:10px;margin-bottom:28px;justify-content:center}
+.login-lm{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--a2));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:#fff}
+.login-brand{font-size:20px;font-weight:800;color:#fff}
+.login-title{font-size:16px;font-weight:700;color:#fff;text-align:center;margin-bottom:4px}
+.login-sub{font-size:12px;color:var(--t2);text-align:center;margin-bottom:24px}
+.fi-group{margin-bottom:14px}
+.fi-label{font-size:11px;font-weight:600;color:var(--t2);margin-bottom:5px;display:block;text-transform:uppercase;letter-spacing:.4px}
+.fi{width:100%;background:var(--c);border:1px solid var(--bd2);border-radius:7px;padding:10px 12px;color:var(--t);font-size:13px;outline:none;font-family:inherit;transition:border .15s}
+.fi:focus{border-color:var(--accent)}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.role-card{background:var(--c);border:1px solid var(--bd);border-radius:8px;padding:10px;text-align:center;cursor:pointer;transition:all .15s}
+.role-card:hover,.role-card.sel{border-color:rgba(0,201,167,.5);background:rgba(0,201,167,.08)}
+.rc-icon{font-size:18px;margin-bottom:4px}
+.rc-label{font-size:11px;font-weight:600;color:var(--t)}
+.rc-sub{font-size:10px;color:var(--t3);margin-top:1px}
+.btn-login{width:100%;background:var(--accent);border:none;border-radius:8px;padding:11px;color:#fff;font-size:14px;font-weight:700;cursor:pointer;transition:opacity .15s}
+.btn-login:hover{opacity:.88}
+.login-demo-note{font-size:11px;color:var(--t3);text-align:center;margin-top:14px}
+
+
+/* ═══════════ PATH SELECTOR ═══════════ */
+#s-paths{align-items:center;justify-content:center;background:radial-gradient(ellipse at 20% 50%,rgba(0,201,167,.13),transparent 55%),radial-gradient(ellipse at 80% 30%,rgba(0,151,255,.1),transparent 55%);overflow-y:auto}
+.paths-inner{width:100%;max-width:860px;padding:32px 24px}
+.paths-title{font-size:28px;font-weight:800;color:#fff;text-align:center;margin-bottom:6px}
+.paths-sub{font-size:14px;color:var(--t2);text-align:center;margin-bottom:36px}
+.paths-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.path-card{background:var(--c2);border:2px solid var(--bd);border-radius:14px;padding:24px 20px;cursor:pointer;transition:all .2s;text-align:center;position:relative;overflow:hidden}
+.path-card:hover{border-color:rgba(0,201,167,.5);transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.pc-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:14px}
+.pc-icon{font-size:40px;margin-bottom:12px}
+.pc-title{font-size:16px;font-weight:800;color:#fff;margin-bottom:6px}
+.pc-desc{font-size:12px;color:var(--t2);line-height:1.6;margin-bottom:16px}
+.pc-features{list-style:none;text-align:left;display:flex;flex-direction:column;gap:5px;margin-bottom:0}
+.pc-features li{font-size:11px;color:var(--t3);display:flex;align-items:center;gap:6px}
+.pc-features li::before{content:'→';color:var(--accent);font-weight:700;flex-shrink:0}
+.pc-btn{margin-top:18px;width:100%;border:none;border-radius:8px;padding:10px;color:#fff;font-size:13px;font-weight:700;cursor:pointer;transition:opacity .15s}
+.pc-btn:hover{opacity:.88}
+/* ═══════════ SMART TERMINAL ═══════════ */
+#s-terminal{overflow:hidden}
+.terminal-demo{display:flex;gap:0;width:100%;height:100vh}
+.td-left{width:300px;flex-shrink:0;background:var(--navy2);border-right:1px solid var(--bd);display:flex;flex-direction:column;padding:20px 18px;overflow-y:auto}
+.td-right{flex:1;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 50%,rgba(0,201,167,.07),transparent 60%);position:relative}
+.td-back{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--t2);cursor:pointer;margin-bottom:16px;background:none;border:none;padding:0}
+.td-back:hover{color:var(--t)}
+.scenario-btn{width:100%;background:var(--c);border:1px solid var(--bd);border-radius:8px;padding:9px 11px;text-align:left;cursor:pointer;margin-bottom:7px;transition:all .15s;display:flex;align-items:center;gap:9px}
+.scenario-btn:hover,.scenario-btn.active{border-color:rgba(0,201,167,.45);background:rgba(0,201,167,.07)}
+.sb-num{width:22px;height:22px;border-radius:50%;background:rgba(0,201,167,.15);color:var(--accent);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-lbl{font-size:12px;font-weight:600;color:var(--t)}
+.sb-sub{font-size:10px;color:var(--t3);margin-top:1px}
+.tst{padding:5px 12px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--bd);background:transparent;color:var(--t2);transition:all .15s}
+.tst.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.t-device{background:#0a0e17;border:3px solid #1e2a3a;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden;transition:width .3s}
+.t-status-bar{background:#060b12;padding:7px 13px;display:flex;align-items:center;justify-content:space-between}
+.t-title-bar{background:#0d1420;padding:9px 13px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between}
+.t-screen-body{background:#0f1724;min-height:200px;padding:11px;overflow-y:auto;scrollbar-width:thin}
+.t-footer-bar{background:#060b12;padding:7px 13px;display:flex;justify-content:space-around;border-top:1px solid rgba(255,255,255,.06)}
+.t-nav-icon{font-size:15px;opacity:.5;cursor:pointer;padding:3px 6px;border-radius:5px;transition:all .15s}
+.t-nav-icon:hover,.t-nav-icon.act{opacity:1;background:rgba(255,255,255,.08)}
+.t-panel{display:none;animation:fi .2s ease}
+.t-panel.active{display:block}
+.nfc-zone{border:2px dashed rgba(0,201,167,.3);border-radius:10px;padding:14px;text-align:center;margin-bottom:9px;cursor:pointer;transition:all .2s}
+.nfc-zone:hover{border-color:rgba(0,201,167,.6);background:rgba(0,201,167,.06)}
+.nfc-zone.tapped{border-color:var(--green);background:rgba(34,197,94,.08);border-style:solid}
+.t-cl-item{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer}
+.t-cl-item:last-child{border-bottom:none}
+.t-cl-box{width:14px;height:14px;border:1.5px solid rgba(255,255,255,.2);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;flex-shrink:0;transition:all .18s}
+.t-cl-box.done{background:var(--green);border-color:var(--green);color:#fff}
+.t-cl-box.fail{background:var(--red);border-color:var(--red);color:#fff}
+.t-cl-text{font-size:10px;color:var(--t);flex:1;line-height:1.3}
+.t-cl-text.done{text-decoration:line-through;color:var(--t3)}
+.t-cl-tag{font-size:8px;font-weight:700;padding:1px 5px;border-radius:4px;flex-shrink:0}
+.tg-crit{background:rgba(239,68,68,.15);color:var(--red)}
+.tg-std{background:rgba(0,151,255,.12);color:var(--a2)}
+.tg-photo{background:rgba(139,92,246,.12);color:var(--purple)}
+.t-issue-cat{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:9px}
+.t-ic-btn{background:rgba(255,255,255,.04);border:1px solid var(--bd);border-radius:7px;padding:7px 5px;text-align:center;cursor:pointer;font-size:10px;color:var(--t2);transition:all .15s}
+.t-ic-btn:hover,.t-ic-btn.sel{border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.08);color:var(--red)}
+/* ═══════════ FRONTLINE SHIFT FLOW ═══════════ */
+#s-frontline-flow{overflow:hidden}
+.ff-shell{display:flex;height:100vh;width:100%}
+.ff-left{width:260px;flex-shrink:0;background:var(--navy2);border-right:1px solid var(--bd);display:flex;flex-direction:column;overflow:hidden}
+.ff-header{padding:16px 16px 12px;border-bottom:1px solid var(--bd)}
+.ff-steps{flex:1;overflow-y:auto;padding:10px}
+.ff-step{display:flex;gap:9px;padding:8px 9px;border-radius:8px;cursor:pointer;margin-bottom:4px;transition:all .15s;position:relative}
+.ff-step:not(:last-child)::after{content:'';position:absolute;left:18px;top:34px;width:2px;height:calc(100% - 18px);background:var(--bd2)}
+.ff-step:hover{background:var(--c2)}
+.ff-step.active{background:rgba(0,201,167,.1);border:1px solid rgba(0,201,167,.18)}
+.ff-step.done .fs-circle{background:rgba(34,197,94,.2);border-color:var(--green);color:var(--green)}
+.ff-step.active .fs-circle{background:rgba(0,201,167,.2);border-color:var(--accent);color:var(--accent)}
+.fs-circle{width:22px;height:22px;border-radius:50%;border:2px solid var(--bd2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;z-index:1;background:var(--navy2);transition:all .2s}
+.fs-label{font-size:12px;font-weight:600;color:var(--t);margin-bottom:1px}
+.fs-sub{font-size:10px;color:var(--t3)}
+.ff-right{flex:1;overflow-y:auto;padding:24px 28px}
+.ff-step-panel{display:none;animation:fi .2s ease}
+.ff-step-panel.active{display:block}
+.ff-step-title{font-size:20px;font-weight:800;color:#fff;margin-bottom:6px}
+.ff-step-sub{font-size:13px;color:var(--t2);margin-bottom:22px;line-height:1.6}
+.mini-phone{width:220px;background:#0d1117;border-radius:24px;border:2px solid rgba(255,255,255,.12);box-shadow:0 16px 40px rgba(0,0,0,.5);overflow:hidden;flex-shrink:0}
+.mp-status{background:#111827;padding:6px 14px 3px;display:flex;justify-content:space-between;font-size:8px;color:var(--t2)}
+.mp-header{background:var(--navy2);padding:9px 11px;border-bottom:1px solid var(--bd)}
+.mp-body{padding:9px;max-height:360px;overflow-y:auto;scrollbar-width:thin}
+.mp-footer{background:#111827;display:flex;border-top:1px solid var(--bd);padding:5px 0 2px}
+.mp-nav{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:7px;color:var(--t3);cursor:pointer}
+.mp-nav.act{color:var(--accent)}
+
+/* ═══════════════════════════════════════════════
+   APP SHELL
+═══════════════════════════════════════════════ */
+#s-app{flex-direction:row}
+.topbar{position:fixed;top:0;left:0;right:0;height:var(--tb);background:var(--navy2);border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 16px 0 0;gap:0;z-index:100}
+.tb-logo{width:var(--sb);display:flex;align-items:center;gap:9px;padding:0 16px;font-weight:800;font-size:14px;color:#fff;flex-shrink:0;border-right:1px solid var(--bd)}
+.tb-lm{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--a2));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;color:#fff;flex-shrink:0}
+.tb-mid{flex:1;display:flex;align-items:center;padding:0 16px;gap:12px}
+.tb-search{display:flex;align-items:center;gap:8px;background:var(--c);border:1px solid var(--bd);border-radius:7px;padding:6px 12px;width:260px}
+.tb-search input{background:transparent;border:none;color:var(--t);font-size:12px;outline:none;width:100%;font-family:inherit}
+.tb-search input::placeholder{color:var(--t3)}
+.industry-sel{background:var(--c2);border:1px solid var(--bd2);border-radius:6px;padding:5px 10px;color:var(--t2);font-size:11px;font-weight:600;outline:none;cursor:pointer;font-family:inherit}
+.tb-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.role-badge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px}
+.rb-exec{background:rgba(139,92,246,.15);color:var(--purple);border:1px solid rgba(139,92,246,.3)}
+.rb-mgr{background:rgba(0,151,255,.15);color:var(--a2);border:1px solid rgba(0,151,255,.3)}
+.rb-sup{background:rgba(0,201,167,.15);color:var(--accent);border:1px solid rgba(0,201,167,.3)}
+.rb-fl{background:rgba(34,197,94,.15);color:var(--green);border:1px solid rgba(34,197,94,.3)}
+.notif-btn{width:30px;height:30px;border-radius:7px;background:var(--c2);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;font-size:14px}
+.notif-dot{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--red);border:1.5px solid var(--navy2)}
+.avatar{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;cursor:pointer}
+
+/* ═══════════ SIDEBAR ═══════════ */
+.sidebar{width:var(--sb);background:var(--navy2);border-right:1px solid var(--bd);padding:12px 10px;display:flex;flex-direction:column;gap:2px;flex-shrink:0;margin-top:var(--tb);height:calc(100vh - var(--tb));overflow-y:auto;position:fixed;left:0;top:0}
+.sb-sec{font-size:9px;font-weight:700;color:var(--t3);letter-spacing:.8px;text-transform:uppercase;padding:12px 10px 6px}
+.sb-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:7px;cursor:pointer;color:var(--t2);font-size:12px;transition:all .12s;border:1px solid transparent;position:relative}
+.sb-item:hover{background:var(--c2);color:var(--t)}
+.sb-item.active{background:rgba(0,201,167,.1);color:var(--accent);border-color:rgba(0,201,167,.18)}
+.sb-icon{width:18px;text-align:center;font-size:15px;flex-shrink:0}
+.sb-badge{margin-left:auto;font-size:9px;font-weight:700;padding:1px 6px;border-radius:8px}
+.sb-b-red{background:var(--red);color:#fff}
+.sb-b-amber{background:var(--amber);color:#fff}
+.sb-sep{height:1px;background:var(--bd);margin:6px 0}
+
+/* ═══════════ MAIN ═══════════ */
+.main{margin-left:var(--sb);margin-top:var(--tb);flex:1;overflow-y:auto;padding:20px}
+.page{display:none;animation:fi .2s ease}
+.page.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.pt{font-size:18px;font-weight:700;color:#fff}
+.ps{font-size:11px;color:var(--t2);margin-top:2px}
+
+/* ═══════════ SHARED COMPONENTS ═══════════ */
+.card{background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:14px}
+.metric{background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:11px 13px}
+.mlb{font-size:9px;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:3px}
+.mv{font-size:20px;font-weight:700;color:#fff;line-height:1}
+.msb{font-size:10px;color:var(--t2);margin-top:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.st{font-size:13px;font-weight:700;color:#fff}
+.prog{height:5px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
+.pf{height:100%;border-radius:3px;transition:width .5s}
+.gg{background:var(--green)}.ga{background:var(--amber)}.gr{background:var(--red)}.gb{background:var(--a2)}.gp{background:var(--purple)}
+.status{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px}
+.sg{background:rgba(34,197,94,.15);color:var(--green)}
+.sr{background:rgba(239,68,68,.15);color:var(--red)}
+.sa{background:rgba(245,158,11,.15);color:var(--amber)}
+.sb2{background:rgba(0,151,255,.15);color:var(--a2)}
+.sp{background:rgba(139,92,246,.15);color:var(--purple)}
+.sdot{width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0}
+.btn{background:var(--accent);color:#fff;border:none;padding:7px 14px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:opacity .15s}
+.btn:hover{opacity:.88}
+.btng{background:var(--c2);color:var(--t2);border:1px solid var(--bd2);padding:5px 10px;border-radius:6px;font-size:11px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.btnr{background:rgba(239,68,68,.15);color:var(--red);border:1px solid rgba(239,68,68,.3);padding:6px 11px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer}
+.tbl{width:100%;border-collapse:collapse;font-size:11px}
+.tbl th{text-align:left;padding:7px 10px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--t3);border-bottom:1px solid var(--bd)}
+.tbl td{padding:8px 10px;border-bottom:1px solid var(--bd);color:var(--t2);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:rgba(255,255,255,.02);cursor:pointer}
+.tabs{display:flex;border-bottom:1px solid var(--bd);margin-bottom:16px;gap:2px}
+.tab{padding:7px 14px;cursor:pointer;font-size:12px;color:var(--t2);border-bottom:2px solid transparent;margin-bottom:-1px;font-weight:500;transition:all .12s;background:none;border-top:none;border-left:none;border-right:none}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tp{display:none}.tp.active{display:block}
+.fi2{background:var(--c);border:1px solid var(--bd2);border-radius:6px;padding:7px 10px;color:var(--t);font-size:12px;outline:none;width:100%;font-family:inherit;transition:border .15s}
+.fi2:focus{border-color:var(--accent)}
+.fl-g{margin-bottom:10px}
+.fl-l{display:block;font-size:10px;font-weight:700;color:var(--t2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse-r{0%{box-shadow:0 0 0 0 rgba(239,68,68,.5)}70%{box-shadow:0 0 0 8px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+@keyframes pulse-g{0%{box-shadow:0 0 0 0 rgba(34,197,94,.4)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+
+/* ═══════════ ALERT ITEMS ═══════════ */
+.alert-card{border-radius:9px;padding:12px;border-left:3px solid;margin-bottom:8px}
+.ac-r{background:rgba(239,68,68,.07);border-color:var(--red)}
+.ac-a{background:rgba(245,158,11,.07);border-color:var(--amber)}
+.ac-b{background:rgba(0,151,255,.07);border-color:var(--a2)}
+.ac-title{font-size:12px;font-weight:600;color:var(--t);margin-bottom:3px}
+.ac-desc{font-size:11px;color:var(--t2);margin-bottom:4px}
+.ac-meta{font-size:10px;color:var(--t3);display:flex;gap:10px}
+
+/* ═══════════ CHECKLIST ═══════════ */
+.cl-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--bd);cursor:pointer}
+.cl-row:last-child{border-bottom:none}
+.cl-ck{width:18px;height:18px;border-radius:50%;border:2px solid var(--bd2);display:flex;align-items:center;justify-content:center;font-size:8px;flex-shrink:0;transition:all .18s}
+.cl-ck.done{background:var(--green);border-color:var(--green);color:#fff}
+.cl-ck.fail{background:var(--red);border-color:var(--red);color:#fff}
+.cl-txt{flex:1;font-size:12px;color:var(--t)}
+.cl-txt.done{text-decoration:line-through;color:var(--t3)}
+.cl-actions{display:flex;gap:4px}
+.cl-btn{font-size:10px;padding:2px 7px;border-radius:4px;border:1px solid var(--bd2);background:transparent;color:var(--t2);cursor:pointer}
+.cl-btn.p{border-color:rgba(34,197,94,.4);color:var(--green)}
+.cl-btn.f{border-color:rgba(239,68,68,.4);color:var(--red)}
+
+/* ═══════════ SENSORS ═══════════ */
+.s-card{background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:13px;position:relative;overflow:hidden;transition:border-color .3s}
+.s-card.alert{border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.05)}
+.s-pulse{position:absolute;top:9px;right:9px;width:8px;height:8px;border-radius:50%}
+.p-r{background:var(--red);animation:pulse-r 1s infinite}
+.p-g{background:var(--green);animation:pulse-g 2s infinite}
+.s-val{font-size:24px;font-weight:800;line-height:1;margin:4px 0}
+
+/* ═══════════ TERMINAL MOCKUP ═══════════ */
+.t-wrap{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;padding:10px 0}
+.terminal{background:#0d1117;border:2px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.5);cursor:pointer;transition:border-color .2s;flex-shrink:0}
+.terminal:hover{border-color:rgba(0,201,167,.45)}
+.t-hdr{background:#111827;padding:7px 11px;display:flex;align-items:center;justify-content:space-between}
+.t-brand{font-size:8px;font-weight:800;color:var(--accent);letter-spacing:.8px}
+.t-scr{background:#0f1724;padding:9px}
+.t-nfc-zone{border:1.5px dashed rgba(0,201,167,.3);border-radius:7px;padding:9px;text-align:center;margin-bottom:7px}
+.t-sz{font-size:8px;color:var(--t3);text-align:center;padding:4px 0;border-top:1px solid rgba(255,255,255,.05)}
+.t-foot{background:#111827;padding:5px 10px;display:flex;justify-content:space-around}
+.t-nav{font-size:13px;opacity:.55;cursor:pointer}
+.nfc-tap{background:rgba(0,201,167,.1);border:1px solid rgba(0,201,167,.25);border-radius:5px;padding:4px 8px;font-size:9px;font-weight:700;color:var(--accent);cursor:pointer;margin-top:4px;width:100%;text-align:center;display:block}
+.nfc-tap:hover{background:rgba(0,201,167,.2)}
+
+/* ═══════════ ESCALATION ═══════════ */
+.esc-node{display:flex;gap:12px;padding-bottom:18px;position:relative}
+.esc-node:not(:last-child)::after{content:'';position:absolute;left:14px;top:30px;bottom:0;width:2px;background:var(--bd2)}
+.esc-c{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;z-index:1;border:2px solid;transition:all .3s}
+.e-done{background:rgba(34,197,94,.15);border-color:var(--green);color:var(--green)}
+.e-active{background:rgba(245,158,11,.2);border-color:var(--amber);color:var(--amber);animation:ea 1.5s infinite}
+.e-wait{background:var(--c);border-color:var(--bd2);color:var(--t3)}
+.e-crit{background:rgba(239,68,68,.2);border-color:var(--red);color:var(--red)}
+@keyframes ea{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.3)}50%{box-shadow:0 0 0 7px rgba(245,158,11,0)}}
+.esc-body{flex:1;padding-top:3px}
+.esc-title{font-size:12px;font-weight:600;color:var(--t);margin-bottom:2px}
+.esc-desc{font-size:11px;color:var(--t2)}
+.esc-time{font-size:10px;color:var(--t3);margin-top:2px}
+
+/* ═══════════ MOBILE FRONTLINE ═══════════ */
+.phone-frame{width:300px;background:#0d1117;border-radius:32px;border:2px solid rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden;margin:0 auto}
+.ph-status{background:#111827;padding:9px 18px 5px;display:flex;justify-content:space-between;font-size:10px;color:var(--t2)}
+.ph-header{background:var(--navy2);padding:12px 14px 10px;border-bottom:1px solid var(--bd)}
+.ph-body{padding:11px;max-height:500px;overflow-y:auto;scrollbar-width:thin}
+.fl-hero{background:linear-gradient(135deg,rgba(0,201,167,.14),rgba(0,151,255,.1));border:1px solid rgba(0,201,167,.2);border-radius:11px;padding:13px;text-align:center;margin-bottom:9px}
+.fl-score{font-size:38px;font-weight:900;color:var(--accent)}
+.fl-task{background:rgba(255,255,255,.04);border:1px solid var(--bd);border-radius:9px;padding:9px 11px;margin-bottom:7px;cursor:pointer;transition:all .14s}
+.fl-task:hover{background:rgba(255,255,255,.07)}
+.fl-task.done{opacity:.5;border-color:rgba(34,197,94,.2)}
+.fl-ck{width:18px;height:18px;border-radius:50%;border:2px solid var(--bd2);display:flex;align-items:center;justify-content:center;font-size:8px;flex-shrink:0;transition:all .18s}
+.fl-ck.done{background:var(--green);border-color:var(--green);color:#fff}
+.pn-bar{background:#111827;display:flex;border-top:1px solid var(--bd);padding:7px 0 3px}
+.pn-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:8px;color:var(--t3);cursor:pointer;padding:3px 0}
+.pn-btn.active{color:var(--accent)}
+
+/* ═══════════ ONBOARDING ═══════════ */
+.ob-step-row{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px}
+.ob-step-item{display:flex;flex-direction:column;align-items:center;flex:1}
+.ob-circle{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border:2px solid;cursor:pointer;transition:all .25s}
+.oc-done{background:var(--accent);border-color:var(--accent);color:#fff}
+.oc-active{background:rgba(0,201,167,.14);border-color:var(--accent);color:var(--accent)}
+.oc-pend{background:var(--c);border-color:var(--bd2);color:var(--t3)}
+.ob-line{flex:1;height:2px;margin:16px 4px 0;transition:background .3s}
+.ob-panel{display:none}.ob-panel.active{display:block;animation:fi .2s ease}
+.site-type-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stc{background:var(--c);border:1px solid var(--bd);border-radius:9px;padding:12px 8px;text-align:center;cursor:pointer;transition:all .14s}
+.stc:hover,.stc.sel{border-color:rgba(0,201,167,.5);background:rgba(0,201,167,.07)}
+.device-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd)}
+.device-row:last-child{border-bottom:none}
+.dt-track{width:34px;height:19px;border-radius:10px;background:var(--bd2);transition:background .2s;position:relative;cursor:pointer}
+.dt-track.on{background:var(--accent)}
+.dt-track::after{content:'';position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .2s}
+.dt-track.on::after{left:18px}
+.staff-row{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.staff-row:last-child{border-bottom:none}
+.s-av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+
+/* ═══════════ AI CHAT ═══════════ */
+.chat-shell{display:flex;flex-direction:column;height:460px;background:var(--c2);border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+.chat-hdr{background:var(--navy2);padding:10px 14px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:9px}
+.chat-msgs{flex:1;overflow-y:auto;padding:13px;display:flex;flex-direction:column;gap:9px;scrollbar-width:thin}
+.msg{max-width:82%;padding:9px 13px;border-radius:9px;font-size:12px;line-height:1.55}
+.m-ai{background:rgba(0,201,167,.09);border:1px solid rgba(0,201,167,.18);color:var(--t);align-self:flex-start;border-radius:3px 9px 9px 9px}
+.m-user{background:rgba(0,151,255,.11);border:1px solid rgba(0,151,255,.2);color:var(--t);align-self:flex-end;border-radius:9px 3px 9px 9px}
+.m-sys{background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.2);color:var(--purple);align-self:center;font-size:10px;padding:4px 10px;border-radius:6px;font-weight:600}
+.tdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);animation:td 1.1s infinite;margin:0 2px}
+.tdot:nth-child(2){animation-delay:.18s}.tdot:nth-child(3){animation-delay:.36s}
+@keyframes td{0%,60%,100%{transform:translateY(0);opacity:.6}30%{transform:translateY(-5px);opacity:1}}
+.chat-input-area{border-top:1px solid var(--bd);padding:10px;display:flex;gap:7px;background:var(--navy2)}
+.chat-inp{flex:1;background:var(--c);border:1px solid var(--bd2);border-radius:7px;padding:8px 11px;color:var(--t);font-size:12px;outline:none;font-family:inherit;resize:none;min-height:36px;max-height:90px;line-height:1.4}
+.chat-inp:focus{border-color:var(--accent)}
+.chat-send{background:var(--accent);border:none;border-radius:7px;padding:8px 12px;color:#fff;cursor:pointer;font-size:14px;font-weight:700;align-self:flex-end}
+.pill{font-size:10px;padding:3px 9px;border-radius:11px;background:var(--c);border:1px solid var(--bd2);color:var(--t2);cursor:pointer;white-space:nowrap}
+.pill:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ═══════════ PDF PREVIEW ═══════════ */
+.pdf-preview{background:#fff;border-radius:9px;padding:20px;color:#1a1a2e;font-family:"Segoe UI",sans-serif;position:relative;overflow:hidden;min-height:360px}
+.pdf-bar{position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#0B1E3D,#00C9A7)}
+.pdf-lbl{font-size:10px;font-weight:700;color:#0B1E3D;letter-spacing:.4px}
+.pdf-div{height:1px;background:#e5e7eb;margin:8px 0}
+.pdf-h{font-size:10px;font-weight:700;color:#0B1E3D;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.pdf-kpi-row{display:flex;gap:6px;margin-bottom:10px}
+.pdf-kpi{flex:1;background:#f8fafc;border:1px solid #e5e7eb;border-radius:5px;padding:6px;text-align:center}
+.pdf-kv{font-size:16px;font-weight:700;color:#0B1E3D}
+.pdf-kl{font-size:8px;color:#6b7280}
+.pdf-tbl{width:100%;border-collapse:collapse;font-size:9px;margin-bottom:8px}
+.pdf-tbl th{background:#f1f5f9;padding:4px 6px;text-align:left;color:#374151;font-weight:600;border:1px solid #e5e7eb}
+.pdf-tbl td{padding:4px 6px;border:1px solid #e5e7eb;color:#374151}
+.pdf-tbl tr:nth-child(even) td{background:#f9fafb}
+.pdf-pass{color:#16a34a;font-weight:600}.pdf-fail{color:#dc2626;font-weight:600}.pdf-warn{color:#d97706;font-weight:600}
+.pdf-sig{display:flex;gap:12px;margin-top:10px}
+.pdf-sig-box{flex:1;border-top:1px solid #9ca3af;padding-top:3px;font-size:8px;color:#6b7280}
+.pdf-footer{font-size:7px;color:#9ca3af;text-align:center;margin-top:12px}
+.pdf-wm{position:absolute;bottom:16px;right:12px;font-size:7px;color:rgba(0,0,0,.06);font-weight:700;letter-spacing:2px;transform:rotate(-30deg)}
+input[type=range]{accent-color:var(--accent);width:100%;cursor:pointer}
+.sl-row{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.sl-lbl{font-size:11px;color:var(--t2);min-width:130px}
+.sl-val{font-size:12px;font-weight:700;color:var(--accent);min-width:44px;text-align:right}
+</style>
+</head>
+<body>
+
+<!-- PATH SELECTOR -->
+<div class="screen active" id="s-paths">
+  <div class="paths-inner">
+    <div style="text-align:center;margin-bottom:28px">
+      <img src="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 280 80&#39;%3E%3Cdefs%3E%3ClinearGradient id=&#39;g1&#39; x1=&#39;0%25&#39; y1=&#39;0%25&#39; x2=&#39;100%25&#39; y2=&#39;100%25&#39;%3E%3Cstop offset=&#39;0%25&#39; stop-color=&#39;%234FC3F7&#39;/%3E%3Cstop offset=&#39;50%25&#39; stop-color=&#39;%2300C9A7&#39;/%3E%3Cstop offset=&#39;100%25&#39; stop-color=&#39;%237C4DFF&#39;/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=&#39;3&#39; y=&#39;3&#39; width=&#39;68&#39; height=&#39;68&#39; rx=&#39;14&#39; fill=&#39;%230d1117&#39; stroke=&#39;url(%23g1)&#39; stroke-width=&#39;3&#39;/%3E%3Cline x1=&#39;21&#39; y1=&#39;20&#39; x2=&#39;21&#39; y2=&#39;56&#39; stroke=&#39;%2300C9A7&#39; stroke-width=&#39;3.5&#39; stroke-linecap=&#39;round&#39;/%3E%3Cpath d=&#39;M21 38 L38 52 L54 24&#39; fill=&#39;none&#39; stroke=&#39;url(%23g1)&#39; stroke-width=&#39;3.5&#39; stroke-linecap=&#39;round&#39; stroke-linejoin=&#39;round&#39;/%3E%3Ctext x=&#39;84&#39; y=&#39;38&#39; font-family=&#39;Arial Black,Arial&#39; font-weight=&#39;900&#39; font-size=&#39;28&#39; fill=&#39;%23CBD5E1&#39;%3ECHECK%3C/text%3E%3Ctext x=&#39;86&#39; y=&#39;58&#39; font-family=&#39;Arial,sans-serif&#39; font-size=&#39;16&#39; fill=&#39;%2300C9A7&#39;%3EReady or Not%3C/text%3E%3Ctext x=&#39;234&#39; y=&#39;24&#39; font-family=&#39;Arial&#39; font-size=&#39;11&#39; fill=&#39;%23888&#39;%3E%C2%AE%3C/text%3E%3C/svg%3E" alt="CHECK Ready or Not" style="height:54px;object-fit:contain;filter:brightness(1.05)">
+    </div>
+    <div class="paths-title">Choose your experience</div>
+    <div class="paths-sub">Explore the full platform — pick a path to begin</div>
+    <div class="paths-grid">
+      <div class="path-card" onclick="goScreen(&#39;s-terminal&#39;)">
+        <div class="pc-badge" style="background:rgba(0,201,167,.12);color:var(--accent);border:1px solid rgba(0,201,167,.25)">📟 Hardware</div>
+        <div class="pc-icon">🖥️</div>
+        <div class="pc-title">Smart Terminal</div>
+        <div class="pc-desc">Experience the physical e-ink device frontline workers use on-site</div>
+        <ul class="pc-features"><li>NFC badge tap &amp; authentication</li><li>Guided checklist on e-ink screen</li><li>Issue reporting with photo &amp; GPS</li><li>All 3 terminal sizes</li></ul>
+        <button class="pc-btn" style="background:var(--accent)">Open Terminal →</button>
+      </div>
+      <div class="path-card" onclick="goScreen(&#39;s-frontline-flow&#39;)" style="border-color:rgba(34,197,94,.25)">
+        <div class="pc-badge" style="background:rgba(34,197,94,.12);color:var(--green);border:1px solid rgba(34,197,94,.25)">🦺 Frontline</div>
+        <div class="pc-icon">📱</div>
+        <div class="pc-title">Frontline Worker Path</div>
+        <div class="pc-desc">Walk through a complete shift — clock-in to supervisor sign-off</div>
+        <ul class="pc-features"><li>Clock in via NFC</li><li>Complete guided tasks step by step</li><li>Report an incident with photo</li><li>Digital end-of-shift sign-off</li></ul>
+        <button class="pc-btn" style="background:var(--green)">Start Shift →</button>
+      </div>
+      <div class="path-card" onclick="goScreen(&#39;s-login&#39;)" style="border-color:rgba(139,92,246,.25)">
+        <div class="pc-badge" style="background:rgba(139,92,246,.12);color:var(--purple);border:1px solid rgba(139,92,246,.25)">👔 Platform</div>
+        <div class="pc-icon">📊</div>
+        <div class="pc-title">Management Platform</div>
+        <div class="pc-desc">Sign in as any role to explore the full web dashboard</div>
+        <ul class="pc-features"><li>Executive dashboard &amp; KPIs</li><li>Live alerts &amp; escalation</li><li>Analytics, audit trail &amp; AI</li><li>Site onboarding &amp; ROI</li></ul>
+        <button class="pc-btn" style="background:var(--purple)">Sign In →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SMART TERMINAL -->
+<div class="screen" id="s-terminal">
+  <div class="terminal-demo">
+    <div class="td-left">
+      <button class="td-back" onclick="goScreen(&#39;s-paths&#39;)">← Back to paths</button>
+      <img src="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 280 80&#39;%3E%3Cdefs%3E%3ClinearGradient id=&#39;g1&#39; x1=&#39;0%25&#39; y1=&#39;0%25&#39; x2=&#39;100%25&#39; y2=&#39;100%25&#39;%3E%3Cstop offset=&#39;0%25&#39; stop-color=&#39;%234FC3F7&#39;/%3E%3Cstop offset=&#39;50%25&#39; stop-color=&#39;%2300C9A7&#39;/%3E%3Cstop offset=&#39;100%25&#39; stop-color=&#39;%237C4DFF&#39;/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=&#39;3&#39; y=&#39;3&#39; width=&#39;68&#39; height=&#39;68&#39; rx=&#39;14&#39; fill=&#39;%230d1117&#39; stroke=&#39;url(%23g1)&#39; stroke-width=&#39;3&#39;/%3E%3Cline x1=&#39;21&#39; y1=&#39;20&#39; x2=&#39;21&#39; y2=&#39;56&#39; stroke=&#39;%2300C9A7&#39; stroke-width=&#39;3.5&#39; stroke-linecap=&#39;round&#39;/%3E%3Cpath d=&#39;M21 38 L38 52 L54 24&#39; fill=&#39;none&#39; stroke=&#39;url(%23g1)&#39; stroke-width=&#39;3.5&#39; stroke-linecap=&#39;round&#39; stroke-linejoin=&#39;round&#39;/%3E%3Ctext x=&#39;84&#39; y=&#39;38&#39; font-family=&#39;Arial Black,Arial&#39; font-weight=&#39;900&#39; font-size=&#39;28&#39; fill=&#39;%23CBD5E1&#39;%3ECHECK%3C/text%3E%3Ctext x=&#39;86&#39; y=&#39;58&#39; font-family=&#39;Arial,sans-serif&#39; font-size=&#39;16&#39; fill=&#39;%2300C9A7&#39;%3EReady or Not%3C/text%3E%3Ctext x=&#39;234&#39; y=&#39;24&#39; font-family=&#39;Arial&#39; font-size=&#39;11&#39; fill=&#39;%23888&#39;%3E%C2%AE%3C/text%3E%3C/svg%3E" alt="CHECK" style="height:28px;object-fit:contain;margin-bottom:18px;filter:brightness(1.05)">
+      <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:3px">Smart Terminal Simulator</div>
+      <div style="font-size:11px;color:var(--t2);margin-bottom:16px;line-height:1.5">Select a scenario to see what a frontline worker sees on the e-ink device</div>
+      <div style="font-size:9px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px">Terminal size</div>
+      <div style="display:flex;gap:5px;margin-bottom:18px">
+        <button class="tst active" onclick="setTermSize(&#39;compact&#39;,this)">4.2" Compact</button>
+        <button class="tst" onclick="setTermSize(&#39;standard&#39;,this)">6.0" Standard</button>
+        <button class="tst" onclick="setTermSize(&#39;rich&#39;,this)">10.1" Rich</button>
+      </div>
+      <div style="font-size:9px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Scenarios</div>
+      <div class="scenario-btn active" id="sc-btn-0" onclick="loadScenario(0,this)"><div class="sb-num">1</div><div><div class="sb-lbl">Station Idle</div><div class="sb-sub">Waiting for NFC tap</div></div></div>
+      <div class="scenario-btn" id="sc-btn-1" onclick="loadScenario(1,this)"><div class="sb-num">2</div><div><div class="sb-lbl">NFC Authentication</div><div class="sb-sub">Badge tap → identity verified</div></div></div>
+      <div class="scenario-btn" id="sc-btn-2" onclick="loadScenario(2,this)"><div class="sb-num">3</div><div><div class="sb-lbl">Active Checklist</div><div class="sb-sub">Guided task completion</div></div></div>
+      <div class="scenario-btn" id="sc-btn-3" onclick="loadScenario(3,this)"><div class="sb-num">4</div><div><div class="sb-lbl">Report Issue</div><div class="sb-sub">Flag a problem with photo</div></div></div>
+      <div class="scenario-btn" id="sc-btn-4" onclick="loadScenario(4,this)"><div class="sb-num">5</div><div><div class="sb-lbl">Critical Alert</div><div class="sb-sub">Fridge temp breach state</div></div></div>
+      <div class="scenario-btn" id="sc-btn-5" onclick="loadScenario(5,this)"><div class="sb-num">6</div><div><div class="sb-lbl">Shift Complete</div><div class="sb-sub">All done • sign-off</div></div></div>
+      <div style="margin-top:auto;padding-top:16px;border-top:1px solid var(--bd);font-size:10px;color:var(--t3);line-height:1.8">📶 Wi-Fi / LTE connected<br>🔋 Battery: 78%<br>📍 Central Kitchen • Cairo</div>
+    </div>
+    <div class="td-right">
+      <div id="t-device-frame" class="t-device" style="width:240px">
+        <div class="t-status-bar"><span style="font-size:8px;font-weight:800;color:var(--accent);letter-spacing:.8px">CHECK</span><div style="display:flex;align-items:center;gap:5px"><span id="td-time" style="font-size:9px;color:var(--t2)">09:41</span><span style="font-size:9px;color:var(--green)">●</span></div></div>
+        <div class="t-title-bar"><div><div id="td-screen-title" style="font-size:11px;font-weight:700;color:var(--t)">Central Kitchen</div><div id="td-screen-sub" style="font-size:9px;color:var(--t3)">Kitchen Opening • Due 07:00</div></div><div id="td-status-badge" class="status sg" style="font-size:8px"><span class="sdot"></span>Ready</div></div>
+        <div class="t-screen-body" id="t-screen-body">
+          <div class="t-panel active" id="tp-0"><div class="nfc-zone" onclick="loadScenario(1,document.getElementById(&#39;sc-btn-1&#39;))"><div style="font-size:30px;margin-bottom:7px">📶</div><div style="font-size:11px;font-weight:700;color:var(--accent);margin-bottom:3px">Ready to Check</div><div style="font-size:10px;color:var(--t2)">Tap NFC badge or QR to begin</div><div style="margin-top:8px;font-size:9px;color:var(--t3)">← Tap here to simulate</div></div><div style="display:flex;gap:5px;justify-content:center;flex-wrap:wrap"><span class="status sg" style="font-size:9px"><span class="sdot"></span>4 tasks due</span><span class="status sa" style="font-size:9px"><span class="sdot"></span>1 overdue</span></div><div style="margin-top:8px;font-size:9px;color:var(--t3);text-align:center">Last check: Ahmed M. • 06:30</div></div>
+          <div class="t-panel" id="tp-1"><div class="nfc-zone tapped" style="margin-bottom:11px"><div style="font-size:26px;margin-bottom:5px">✅</div><div style="font-size:11px;font-weight:700;color:var(--green);margin-bottom:2px">Identity Verified</div><div style="font-size:10px;color:var(--t2)">Ahmed Mohamed</div><div style="font-size:9px;color:var(--t3);margin-top:3px">Badge #A-0041 • 09:41:02</div></div><div style="background:rgba(0,201,167,.08);border:1px solid rgba(0,201,167,.2);border-radius:7px;padding:9px;margin-bottom:8px"><div style="font-size:10px;font-weight:700;color:var(--accent);margin-bottom:5px">Tasks assigned today</div><div style="font-size:10px;color:var(--t2);line-height:2.1">☐ Kitchen Opening • <span style="color:var(--red)">OVERDUE</span><br>☐ HACCP Temp Log • Due 10:00<br>☐ PPE Check • Due 12:00</div></div><button onclick="loadScenario(2,document.getElementById(&#39;sc-btn-2&#39;))" style="width:100%;background:var(--accent);border:none;border-radius:7px;padding:7px;color:#fff;font-size:11px;font-weight:700;cursor:pointer">Start Kitchen Opening →</button></div>
+          <div class="t-panel" id="tp-2"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px"><div style="font-size:10px;font-weight:700;color:var(--t)">Kitchen Opening</div><span id="tp2-prog" style="font-size:10px;color:var(--accent);font-weight:700">0 / 6</span></div><div style="display:flex;gap:2px;margin-bottom:9px"><div style="flex:1;height:3px;border-radius:2px;background:var(--bd2)" id="tp2-d0"></div><div style="flex:1;height:3px;border-radius:2px;background:var(--bd2)" id="tp2-d1"></div><div style="flex:1;height:3px;border-radius:2px;background:var(--bd2)" id="tp2-d2"></div><div style="flex:1;height:3px;border-radius:2px;background:var(--bd2)" id="tp2-d3"></div><div style="flex:1;height:3px;border-radius:2px;background:var(--bd2)" id="tp2-d4"></div><div style="flex:1;height:3px;border-radius:2px;background:var(--bd2)" id="tp2-d5"></div></div><div class="t-cl-item" onclick="termCheck(0)"><div class="t-cl-box" id="tcb0"></div><div class="t-cl-text" id="tct0">Check fridge temperatures</div><span class="t-cl-tag tg-crit">CRIT</span></div><div class="t-cl-item" onclick="termCheck(1)"><div class="t-cl-box" id="tcb1"></div><div class="t-cl-text" id="tct1">Sanitize prep surfaces</div><span class="t-cl-tag tg-crit">CRIT</span></div><div class="t-cl-item" onclick="termCheck(2)"><div class="t-cl-box" id="tcb2"></div><div class="t-cl-text" id="tct2">Verify PPE availability</div><span class="t-cl-tag tg-std">STD</span></div><div class="t-cl-item" onclick="termCheck(3)"><div class="t-cl-box" id="tcb3"></div><div class="t-cl-text" id="tct3">Check expiry dates</div><span class="t-cl-tag tg-crit">CRIT</span></div><div class="t-cl-item" onclick="termCheck(4)"><div class="t-cl-box" id="tcb4"></div><div class="t-cl-text" id="tct4">Deep-clean fryer</div><span class="t-cl-tag tg-photo">📷</span></div><div class="t-cl-item" onclick="termCheck(5)"><div class="t-cl-box" id="tcb5"></div><div class="t-cl-text" id="tct5">HACCP log sign-off</div><span class="t-cl-tag tg-crit">CRIT</span></div><div style="font-size:9px;color:var(--t3);margin-top:7px;text-align:center">Tap each item to complete</div></div>
+          <div class="t-panel" id="tp-3"><div style="font-size:11px;font-weight:700;color:var(--t);margin-bottom:7px">Report an Issue</div><div class="t-issue-cat"><div class="t-ic-btn sel" onclick="selIssue(this)">🌡 Temperature<br>Out of Range</div><div class="t-ic-btn" onclick="selIssue(this)">🧹 Sanitation<br>Issue</div><div class="t-ic-btn" onclick="selIssue(this)">⚙ Equipment<br>Failure</div><div class="t-ic-btn" onclick="selIssue(this)">⚠ Safety<br>Hazard</div></div><div style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);border-radius:7px;padding:7px;margin-bottom:7px"><div style="font-size:10px;font-weight:700;color:var(--red);margin-bottom:3px">📷 Photo Evidence</div><div style="background:rgba(0,0,0,.3);border-radius:5px;height:44px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--t3);cursor:pointer" onclick="this.innerHTML=&#39;✅ Photo captured • GPS logged&#39;;this.style.color=&#39;var(--green)&#39;">Tap to attach photo</div></div><button onclick="issueSubmit(this)" style="width:100%;background:var(--red);border:none;border-radius:7px;padding:7px;color:#fff;font-size:11px;font-weight:700;cursor:pointer">Submit &amp; Alert Supervisor →</button></div>
+          <div class="t-panel" id="tp-4"><div style="background:rgba(239,68,68,.12);border:2px solid var(--red);border-radius:10px;padding:11px;margin-bottom:9px"><div style="font-size:11px;font-weight:700;color:var(--red);margin-bottom:3px">🚨 CRITICAL ALERT</div><div style="font-size:10px;color:var(--t);margin-bottom:5px">Walk-in Fridge #3<br>Temp: <strong style="color:var(--red)">9.2°C</strong> (limit ≤4°C)</div><div style="font-size:9px;color:var(--t3)">Triggered: 09:13 • 28 min ago</div></div><div style="font-size:10px;font-weight:700;color:var(--t);margin-bottom:6px">Required actions:</div><div class="t-cl-item" onclick="this.querySelector(&#39;.t-cl-box&#39;).classList.add(&#39;done&#39;);this.querySelector(&#39;.t-cl-box&#39;).textContent=&#39;✓&#39;"><div class="t-cl-box"></div><div class="t-cl-text">Remove at-risk food items</div></div><div class="t-cl-item" onclick="this.querySelector(&#39;.t-cl-box&#39;).classList.add(&#39;done&#39;);this.querySelector(&#39;.t-cl-box&#39;).textContent=&#39;✓&#39;"><div class="t-cl-box"></div><div class="t-cl-text">Log corrective action taken</div></div><div class="t-cl-item" onclick="this.querySelector(&#39;.t-cl-box&#39;).classList.add(&#39;done&#39;);this.querySelector(&#39;.t-cl-box&#39;).textContent=&#39;✓&#39;"><div class="t-cl-box"></div><div class="t-cl-text">Confirm supervisor notified</div></div><div style="margin-top:7px;font-size:9px;color:var(--amber)">⚠ Supervisor Tarek S. notified by SMS</div></div>
+          <div class="t-panel" id="tp-5"><div style="text-align:center;padding:6px 0 10px"><div style="font-size:30px;margin-bottom:7px">🎉</div><div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:2px">Shift Complete!</div><div style="font-size:10px;color:var(--t2)">All 8 tasks • 100%</div></div><div style="background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);border-radius:7px;padding:8px;margin-bottom:8px"><div style="font-size:10px;font-weight:700;color:var(--green);margin-bottom:3px">✓ Audit record created</div><div style="font-size:9px;color:var(--t2);line-height:1.7">SHA-256: a3f9c8e2…<br>GPS: 30.044°N 31.235°E<br>Signed: Ahmed M. • 16:01</div></div><div style="font-size:10px;color:var(--t2);margin-bottom:6px">Supervisor sign-off:</div><div style="background:var(--bd);border-radius:6px;height:32px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--t3);cursor:pointer" onclick="this.innerHTML=&#39;✓ Signed — Tarek S. • 16:03&#39;;this.style.background=&#39;rgba(34,197,94,.1)&#39;;this.style.color=&#39;var(--green)&#39;">Supervisor tap NFC to sign →</div></div>
+        </div>
+        <div class="t-footer-bar"><span class="t-nav-icon act" onclick="loadScenario(0,document.getElementById(&#39;sc-btn-0&#39;))">🏠</span><span class="t-nav-icon" onclick="loadScenario(2,document.getElementById(&#39;sc-btn-2&#39;))">✅</span><span class="t-nav-icon" onclick="loadScenario(3,document.getElementById(&#39;sc-btn-3&#39;))">⚠</span><span class="t-nav-icon" onclick="loadScenario(4,document.getElementById(&#39;sc-btn-4&#39;))">🔔</span><span class="t-nav-icon" onclick="loadScenario(1,document.getElementById(&#39;sc-btn-1&#39;))">👤</span></div>
+      </div>
+      <div style="position:absolute;bottom:18px;text-align:center;font-size:11px;color:var(--t3)">Tap items on screen • Select scenarios on left • Switch size above</div>
+    </div>
+  </div>
+</div>
+
+<!-- FRONTLINE SHIFT FLOW -->
+<div class="screen" id="s-frontline-flow">
+  <div class="ff-shell">
+    <div class="ff-left">
+      <div class="ff-header">
+        <button onclick="goScreen(&#39;s-paths&#39;)" style="background:none;border:none;color:var(--t2);font-size:11px;cursor:pointer;margin-bottom:10px;display:flex;align-items:center;gap:4px">← Back</button>
+        <img src="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 280 80&#39;%3E%3Cdefs%3E%3ClinearGradient id=&#39;g1&#39; x1=&#39;0%25&#39; y1=&#39;0%25&#39; x2=&#39;100%25&#39; y2=&#39;100%25&#39;%3E%3Cstop offset=&#39;0%25&#39; stop-color=&#39;%234FC3F7&#39;/%3E%3Cstop offset=&#39;50%25&#39; stop-color=&#39;%2300C9A7&#39;/%3E%3Cstop offset=&#39;100%25&#39; stop-color=&#39;%237C4DFF&#39;/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=&#39;3&#39; y=&#39;3&#39; width=&#39;68&#39; height=&#39;68&#39; rx=&#39;14&#39; fill=&#39;%230d1117&#39; stroke=&#39;url(%23g1)&#39; stroke-width=&#39;3&#39;/%3E%3Cline x1=&#39;21&#39; y1=&#39;20&#39; x2=&#39;21&#39; y2=&#39;56&#39; stroke=&#39;%2300C9A7&#39; stroke-width=&#39;3.5&#39; stroke-linecap=&#39;round&#39;/%3E%3Cpath d=&#39;M21 38 L38 52 L54 24&#39; fill=&#39;none&#39; stroke=&#39;url(%23g1)&#39; stroke-width=&#39;3.5&#39; stroke-linecap=&#39;round&#39; stroke-linejoin=&#39;round&#39;/%3E%3Ctext x=&#39;84&#39; y=&#39;38&#39; font-family=&#39;Arial Black,Arial&#39; font-weight=&#39;900&#39; font-size=&#39;28&#39; fill=&#39;%23CBD5E1&#39;%3ECHECK%3C/text%3E%3Ctext x=&#39;86&#39; y=&#39;58&#39; font-family=&#39;Arial,sans-serif&#39; font-size=&#39;16&#39; fill=&#39;%2300C9A7&#39;%3EReady or Not%3C/text%3E%3Ctext x=&#39;234&#39; y=&#39;24&#39; font-family=&#39;Arial&#39; font-size=&#39;11&#39; fill=&#39;%23888&#39;%3E%C2%AE%3C/text%3E%3C/svg%3E" alt="CHECK" style="height:24px;object-fit:contain;margin-bottom:9px;filter:brightness(1.05)">
+        <div style="font-size:12px;font-weight:700;color:#fff">Frontline Shift</div>
+        <div style="font-size:10px;color:var(--t2);margin-top:1px">Ahmed M. • Central Kitchen</div>
+        <div style="margin-top:8px"><div style="display:flex;justify-content:space-between;font-size:9px;margin-bottom:3px"><span style="color:var(--t2)">Progress</span><span style="color:var(--accent);font-weight:700" id="ff-pct">0%</span></div><div style="height:4px;background:var(--bd2);border-radius:2px;overflow:hidden"><div id="ff-bar" style="height:100%;background:var(--accent);width:0%;transition:width .4s;border-radius:2px"></div></div></div>
+      </div>
+      <div class="ff-steps"><div class="ff-step active" id="ffs-0" onclick="ffGo(0)"><div class="fs-circle" id="ffc-0">1</div><div><div class="fs-label">Clock In</div><div class="fs-sub">NFC tap at entry</div></div></div>
+<div class="ff-step" id="ffs-1" onclick="ffGo(1)"><div class="fs-circle" id="ffc-1">2</div><div><div class="fs-label">View Tasks</div><div class="fs-sub">Today's assigned checks</div></div></div>
+<div class="ff-step" id="ffs-2" onclick="ffGo(2)"><div class="fs-circle" id="ffc-2">3</div><div><div class="fs-label">Complete Checks</div><div class="fs-sub">Work through checklist</div></div></div>
+<div class="ff-step" id="ffs-3" onclick="ffGo(3)"><div class="fs-circle" id="ffc-3">4</div><div><div class="fs-label">Report Issue</div><div class="fs-sub">Flag a problem found</div></div></div>
+<div class="ff-step" id="ffs-4" onclick="ffGo(4)"><div class="fs-circle" id="ffc-4">5</div><div><div class="fs-label">Receive Alert</div><div class="fs-sub">Critical notification</div></div></div>
+<div class="ff-step" id="ffs-5" onclick="ffGo(5)"><div class="fs-circle" id="ffc-5">6</div><div><div class="fs-label">Sign Off</div><div class="fs-sub">End-of-shift digital</div></div></div>
+<div class="ff-step" id="ffs-6" onclick="ffGo(6)"><div class="fs-circle" id="ffc-6">7</div><div><div class="fs-label">Audit Record</div><div class="fs-sub">Tamper-proof log</div></div></div>
+</div>
+    </div>
+    <div class="ff-right">
+      <div class="ff-step-panel active" id="ffp-0">
+        <div class="ff-step-title">Start your shift</div>
+        <div class="ff-step-sub">Ahmed taps his NFC badge at the Compact Checkpoint terminal at the kitchen entrance. Authentication takes under 2 seconds.</div>
+        <div style="display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap">
+          <div class="mini-phone"><div class="mp-status"><span>9:41 AM</span><span>📶 🔋87%</span></div><div class="mp-header"><div style="font-size:12px;font-weight:700;color:#fff">Ready or Not</div><div style="font-size:9px;color:var(--t2)">Central Kitchen • Cairo</div></div><div class="mp-body"><div style="background:linear-gradient(135deg,rgba(0,201,167,.14),rgba(0,151,255,.1));border:1px solid rgba(0,201,167,.2);border-radius:9px;padding:10px;text-align:center;margin-bottom:8px"><div style="font-size:9px;color:var(--t2);margin-bottom:2px">Good morning, Ahmed 👋</div><div style="font-size:11px;font-weight:700;color:#fff;margin-bottom:2px">You have <span style="color:var(--accent)">8 tasks</span> today</div><div style="font-size:9px;color:var(--red)">1 is already overdue</div></div><div style="background:rgba(0,201,167,.1);border:1px dashed rgba(0,201,167,.35);border-radius:8px;padding:9px;text-align:center;cursor:pointer" onclick="ffClockIn(this)"><div style="font-size:18px;margin-bottom:3px">📶</div><div style="font-size:10px;font-weight:700;color:var(--accent)">Tap NFC to clock in</div><div style="font-size:9px;color:var(--t3);margin-top:2px">or tap here to simulate</div></div></div><div class="mp-footer"><div class="mp-nav act"><span style="font-size:13px">🏠</span><span>Home</span></div><div class="mp-nav"><span style="font-size:13px">📋</span><span>Tasks</span></div><div class="mp-nav"><span style="font-size:13px">🔔</span><span>Alerts</span></div><div class="mp-nav"><span style="font-size:13px">👤</span><span>Me</span></div></div></div>
+          <div style="flex:1;min-width:200px"><div style="background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:13px;margin-bottom:10px"><div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:7px">What happens on clock-in</div><div style="font-size:12px;color:var(--t2);line-height:1.9"><div style="display:flex;gap:7px;margin-bottom:3px"><span style="color:var(--accent)">1.</span>NFC badge read in &lt;2 seconds</div><div style="display:flex;gap:7px;margin-bottom:3px"><span style="color:var(--accent)">2.</span>Identity verified against staff database</div><div style="display:flex;gap:7px;margin-bottom:3px"><span style="color:var(--accent)">3.</span>Shift start timestamped + GPS logged</div><div style="display:flex;gap:7px;margin-bottom:3px"><span style="color:var(--accent)">4.</span>Assigned tasks loaded to the device</div><div style="display:flex;gap:7px"><span style="color:var(--accent)">5.</span>Supervisor notified: staff on duty</div></div></div><button class="btn" onclick="ffDone(0)" style="width:100%;justify-content:center">Tap NFC to clock in →</button></div>
+        </div>
+      </div>
+      <div class="ff-step-panel" id="ffp-1"><div class="ff-step-title">View today's tasks</div><div class="ff-step-sub">After clocking in, Ahmed's phone shows his assigned tasks ordered by priority and due time. Overdue items surface first.</div><div style="display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap"><div class="mini-phone"><div class="mp-status"><span>9:41 AM</span><span style="color:var(--green)">● On duty</span></div><div class="mp-header"><div style="font-size:11px;font-weight:700;color:var(--green)">✓ Clocked in • 09:41</div><div style="font-size:9px;color:var(--t2)">Central Kitchen • Morning shift</div></div><div class="mp-body"><div style="font-size:9px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px">Today's tasks</div><div style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:7px;padding:7px 9px;margin-bottom:5px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:10px;font-weight:600;color:var(--t)">Kitchen Opening</span><span style="font-size:8px;color:var(--red);font-weight:700">OVERDUE</span></div><div style="font-size:9px;color:var(--t2);margin-top:2px">8 items • HACCP • Was due 07:00</div></div><div style="background:var(--c);border:1px solid var(--bd);border-radius:7px;padding:7px 9px;margin-bottom:5px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:10px;font-weight:600;color:var(--t)">HACCP Temp Log</span><span style="font-size:8px;color:var(--amber);font-weight:700">Due 10:00</span></div><div style="font-size:9px;color:var(--t2);margin-top:2px">6 items • Temperature checks</div></div><div style="background:var(--c);border:1px solid var(--bd);border-radius:7px;padding:7px 9px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:10px;font-weight:600;color:var(--t)">PPE Check</span><span style="font-size:8px;color:var(--t3);font-weight:700">Due 12:00</span></div><div style="font-size:9px;color:var(--t2);margin-top:2px">4 items • Safety</div></div></div><div class="mp-footer"><div class="mp-nav"><span style="font-size:13px">🏠</span><span>Home</span></div><div class="mp-nav act"><span style="font-size:13px">📋</span><span>Tasks</span></div><div class="mp-nav"><span style="font-size:13px">🔔</span><span>Alerts</span></div><div class="mp-nav"><span style="font-size:13px">👤</span><span>Me</span></div></div></div><div style="flex:1;min-width:200px"><div style="background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:13px;margin-bottom:10px"><div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:7px">Smart task ordering</div><div style="font-size:12px;color:var(--t2);line-height:1.9">Tasks auto-ordered:<br><span style="color:var(--red)">●</span> Overdue first<br><span style="color:var(--amber)">●</span> Critical tag next<br><span style="color:var(--t3)">●</span> Then by deadline<br><br>15-min reminders sent before each deadline. Missed critical tasks auto-escalate to supervisor.</div></div><button class="btn" onclick="ffDone(1)" style="width:100%;justify-content:center">Continue →</button></div></div></div>
+      <div class="ff-step-panel" id="ffp-2"><div class="ff-step-title">Complete the checklist</div><div class="ff-step-sub">Ahmed works through the Kitchen Opening checklist. Each item must be explicitly passed or failed — tap each item on the phone below.</div><div style="display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap"><div class="mini-phone"><div class="mp-status"><span>9:44 AM</span><span>📶</span></div><div class="mp-header"><div style="font-size:11px;font-weight:700;color:#fff">Kitchen Opening</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:3px"><div style="font-size:9px;color:var(--t2)">HACCP • 8 items</div><span style="font-size:9px;color:var(--accent);font-weight:700" id="ff-cl-prog">0 / 8</span></div><div style="height:3px;background:var(--bd2);border-radius:2px;margin-top:5px;overflow:hidden"><div id="ff-cl-bar" style="height:100%;background:var(--accent);width:0%;transition:width .4s;border-radius:2px"></div></div></div><div class="mp-body" style="padding:7px"><div style="display:flex;flex-direction:column;gap:1px"><div class="cl-row" style="padding:6px 4px" onclick="ffCheckItem(this,0)"><div class="cl-ck"></div><div class="cl-txt" style="font-size:11px">Check fridge temperatures</div></div><div class="cl-row" style="padding:6px 4px" onclick="ffCheckItem(this,1)"><div class="cl-ck"></div><div class="cl-txt" style="font-size:11px">Sanitize prep surfaces</div></div><div class="cl-row" style="padding:6px 4px" onclick="ffCheckItem(this,2)"><div class="cl-ck"></div><div class="cl-txt" style="font-size:11px">Verify PPE availability</div></div><div class="cl-row" style="padding:6px 4px" onclick="ffCheckItem(this,3)"><div class="cl-ck"></div><div class="cl-txt" style="font-size:11px">Check allergen separation</div></div><div class="cl-row" style="padding:6px 4px" onclick="ffCheckItem(this,4)"><div class="cl-ck"></div><div class="cl-txt" style="font-size:11px">Confirm delivery receipt</div></div><div class="cl-row" style="padding:6px 4px" onclick="ffCheckItem(this,5)"><div class="cl-ck"></div><div class="cl-txt" style="font-size:11px">Deep-clean fryer</div></div><div class="cl-row" style="padding:6px 4px" onclick="ffCheckItem(this,6)"><div class="cl-ck"></div><div class="cl-txt" style="font-size:11px">Update HACCP log</div></div><div class="cl-row" style="border-bottom:none;padding:6px 4px" onclick="ffCheckItem(this,7)"><div class="cl-ck"></div><div class="cl-txt" style="font-size:11px">Supervisor sign-off</div></div></div></div><div class="mp-footer"><div class="mp-nav"><span style="font-size:13px">🏠</span></div><div class="mp-nav act"><span style="font-size:13px">✅</span></div><div class="mp-nav"><span style="font-size:13px">🔔</span></div><div class="mp-nav"><span style="font-size:13px">👤</span></div></div></div><div style="flex:1;min-width:200px"><div style="background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:13px;margin-bottom:10px"><div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:6px">Real-time sync</div><div style="font-size:12px;color:var(--t2);line-height:1.8">Every tap syncs to the cloud in &lt;2s. The supervisor dashboard updates instantly.<br><br>Works offline too — queues locally and syncs on reconnect. No data lost.</div></div><button class="btn" id="ff-cl-next-btn" onclick="ffDone(2)" style="width:100%;justify-content:center;opacity:.45" disabled="">Complete all items first</button></div></div></div>
+      <div class="ff-step-panel" id="ffp-3"><div class="ff-step-title">Report an issue</div><div class="ff-step-sub">During the fridge temperature check, Ahmed finds Fridge #3 at 9.2°C — above the 4°C limit. He reports it directly from his phone.</div><div style="display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap"><div class="mini-phone"><div class="mp-status"><span>9:48 AM</span><span>📶</span></div><div class="mp-header"><div style="font-size:11px;font-weight:700;color:var(--red)">⚠ Report an Issue</div><div style="font-size:9px;color:var(--t2)">Kitchen Opening • Item 1</div></div><div class="mp-body"><div style="font-size:9px;font-weight:700;color:var(--t2);margin-bottom:5px">Issue type:</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:7px"><div style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);border-radius:6px;padding:6px 4px;text-align:center;font-size:9px;color:var(--red);font-weight:600;cursor:pointer">🌡 Temperature<br>Out of Range</div><div style="background:var(--c);border:1px solid var(--bd);border-radius:6px;padding:6px 4px;text-align:center;font-size:9px;color:var(--t2);cursor:pointer">🧹 Sanitation<br>Issue</div><div style="background:var(--c);border:1px solid var(--bd);border-radius:6px;padding:6px 4px;text-align:center;font-size:9px;color:var(--t2);cursor:pointer">⚙ Equipment<br>Failure</div><div style="background:var(--c);border:1px solid var(--bd);border-radius:6px;padding:6px 4px;text-align:center;font-size:9px;color:var(--t2);cursor:pointer">📦 Other</div></div><div style="background:rgba(0,0,0,.2);border-radius:5px;padding:6px;margin-bottom:6px;font-size:9px;color:var(--t2)">Reading: <strong style="color:var(--red)">9.2°C</strong> (limit 4°C)<br>Fridge #3</div><div style="background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.2);border-radius:6px;padding:7px;margin-bottom:6px;cursor:pointer" onclick="this.innerHTML=&#39;✅ Photo captured + GPS • 09:48&#39;">📷 Tap to attach photo evidence</div><button onclick="this.textContent=&#39;✓ Alert sent to supervisor&#39;;this.style.background=&#39;var(--green)&#39;;setTimeout(()=&gt;ffDone(3),1200)" style="width:100%;background:var(--red);border:none;border-radius:6px;padding:6px;color:#fff;font-size:10px;font-weight:700;cursor:pointer">Submit &amp; Alert Supervisor</button></div><div class="mp-footer"><div class="mp-nav"><span style="font-size:13px">🏠</span></div><div class="mp-nav act"><span style="font-size:13px">⚠</span></div><div class="mp-nav"><span style="font-size:13px">🔔</span></div><div class="mp-nav"><span style="font-size:13px">👤</span></div></div></div><div style="flex:1;min-width:200px"><div style="background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:13px;margin-bottom:10px"><div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:7px">What happens after submit</div><div style="font-size:12px;color:var(--t2);line-height:1.9"><div style="display:flex;gap:6px;margin-bottom:3px"><span style="color:var(--accent)">①</span>Incident created with SHA-256 hash</div><div style="display:flex;gap:6px;margin-bottom:3px"><span style="color:var(--accent)">②</span>GPS + timestamp attached automatically</div><div style="display:flex;gap:6px;margin-bottom:3px"><span style="color:var(--accent)">③</span>Photo stored as tamper-proof evidence</div><div style="display:flex;gap:6px;margin-bottom:3px"><span style="color:var(--accent)">④</span>Supervisor receives SMS + push alert</div><div style="display:flex;gap:6px;margin-bottom:3px"><span style="color:var(--accent)">⑤</span>Escalation countdown begins (15 min SLA)</div><div style="display:flex;gap:6px"><span style="color:var(--accent)">⑥</span>Audit record locked permanently</div></div></div><button class="btn" onclick="ffDone(3)" style="width:100%;justify-content:center">Submit → next step</button></div></div></div>
+      <div class="ff-step-panel" id="ffp-4"><div class="ff-step-title">Receive a critical alert</div><div class="ff-step-sub">The IoT sensor on Fridge #3 keeps rising. After 15 minutes without resolution, the system auto-escalates. Ahmed receives a push alert to confirm corrective action.</div><div style="display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap"><div class="mini-phone"><div class="mp-status"><span>10:01 AM</span><span>🔔</span></div><div class="mp-header" style="background:rgba(239,68,68,.1)"><div style="font-size:11px;font-weight:700;color:var(--red)">🚨 Critical Alert</div><div style="font-size:9px;color:var(--t2)">Fridge #3 • Now 9.8°C</div></div><div class="mp-body"><div style="background:rgba(239,68,68,.1);border:2px solid var(--red);border-radius:8px;padding:9px;margin-bottom:8px"><div style="font-size:11px;font-weight:700;color:var(--red);margin-bottom:3px">Temperature Breach — Escalated</div><div style="font-size:10px;color:var(--t2);margin-bottom:3px">Sensor WIF-3 • 9.8°C for 48 min</div><div style="font-size:9px;color:var(--t3)">Supervisor Tarek S. notified</div></div><div style="font-size:10px;font-weight:700;color:var(--t);margin-bottom:5px">Required actions:</div><div style="display:flex;flex-direction:column;gap:5px;font-size:10px;color:var(--t2)"><div style="cursor:pointer" onclick="this.style.color=&#39;var(--green)&#39;">☐ Remove all food from Fridge #3</div><div style="cursor:pointer" onclick="this.style.color=&#39;var(--green)&#39;">☐ Move to backup cold storage</div><div style="cursor:pointer" onclick="this.style.color=&#39;var(--green)&#39;">☐ Call maintenance</div></div><button onclick="this.textContent=&#39;✓ Confirmed&#39;;this.style.background=&#39;var(--green)&#39;;setTimeout(()=&gt;ffDone(4),1000)" style="width:100%;background:var(--red);border:none;border-radius:6px;padding:7px;color:#fff;font-size:10px;font-weight:700;cursor:pointer;margin-top:9px">Confirm action taken</button></div><div class="mp-footer"><div class="mp-nav"><span style="font-size:13px">🏠</span></div><div class="mp-nav"><span style="font-size:13px">📋</span></div><div class="mp-nav act"><span style="font-size:13px">🔔</span><span>1</span></div><div class="mp-nav"><span style="font-size:13px">👤</span></div></div></div><div style="flex:1;min-width:200px"><div style="background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:13px;margin-bottom:10px"><div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:7px">Escalation chain</div><div style="font-size:12px;color:var(--t2);line-height:2"><div style="display:flex;align-items:center;gap:6px"><span style="color:var(--green)">✓</span>L1: Ahmed M. (frontline) — 09:48</div><div style="display:flex;align-items:center;gap:6px"><span style="color:var(--amber)">!</span>L2: Tarek S. (supervisor) — 10:01</div><div style="display:flex;align-items:center;gap:6px;opacity:.4"><span>⚬</span>L3: Nada K. (manager) — if unresolved</div><div style="display:flex;align-items:center;gap:6px;opacity:.25"><span>⚬</span>L4: Executive — last resort</div></div></div><button class="btn" onclick="ffDone(4)" style="width:100%;justify-content:center">Confirm → next step</button></div></div></div>
+      <div class="ff-step-panel" id="ffp-5"><div class="ff-step-title">End-of-shift sign-off</div><div class="ff-step-sub">Ahmed completes his remaining tasks and submits his digital end-of-shift sign-off. His supervisor Tarek countersigns by NFC tap.</div><div style="display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap"><div class="mini-phone"><div class="mp-status"><span>4:00 PM</span><span>📶</span></div><div class="mp-header"><div style="font-size:11px;font-weight:700;color:var(--green)">🎉 Shift Complete</div><div style="font-size:9px;color:var(--t2)">8/8 tasks • Score: 87%</div></div><div class="mp-body"><div style="background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);border-radius:8px;padding:9px;text-align:center;margin-bottom:8px"><div style="font-size:26px;font-weight:900;color:var(--green)">87%</div><div style="font-size:9px;color:var(--t2);margin-top:2px">Readiness score</div><div style="font-size:9px;color:var(--t3);margin-top:2px">↑ 12% vs last shift</div></div><div style="font-size:10px;color:var(--t2);margin-bottom:5px">Digital sign-off:</div><div id="ff-signoff-zone" style="background:rgba(0,201,167,.08);border:1px dashed rgba(0,201,167,.35);border-radius:7px;padding:9px;text-align:center;cursor:pointer;margin-bottom:6px" onclick="ffSignOff(this)"><div style="font-size:16px;margin-bottom:2px">✍</div><div style="font-size:10px;font-weight:700;color:var(--accent)">Tap to sign off</div></div><div id="ff-sup-signoff" style="background:var(--c);border:1px solid var(--bd);border-radius:7px;padding:7px;text-align:center;opacity:.4"><div style="font-size:9px;color:var(--t2)">Supervisor NFC sign-off pending</div></div></div></div><div style="flex:1;min-width:200px"><div style="background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:13px;margin-bottom:10px"><div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:7px">Shift summary</div><div style="display:flex;flex-direction:column;gap:7px;font-size:12px"><div style="display:flex;justify-content:space-between"><span style="color:var(--t2)">Tasks</span><span style="color:var(--green);font-weight:700">8 / 8</span></div><div style="display:flex;justify-content:space-between"><span style="color:var(--t2)">Incidents</span><span style="color:var(--amber);font-weight:700">1</span></div><div style="display:flex;justify-content:space-between"><span style="color:var(--t2)">Duration</span><span style="color:var(--t);font-weight:700">6h 19m</span></div><div style="display:flex;justify-content:space-between"><span style="color:var(--t2)">Score</span><span style="color:var(--accent);font-weight:700">87%</span></div></div></div><button class="btn" onclick="ffDone(5)" style="width:100%;justify-content:center">Sign off → next step</button></div></div></div>
+      <div class="ff-step-panel" id="ffp-6"><div class="ff-step-title">Audit record created</div><div class="ff-step-sub">The shift is locked into the audit trail — SHA-256 signed, GPS-tagged, stored permanently. Exportable as a PDF for any regulator, instantly.</div><div style="display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap"><div style="background:#fff;border-radius:10px;padding:16px;min-width:220px;max-width:260px;color:#1a1a2e;font-family:&#39;Segoe UI&#39;,sans-serif;position:relative;overflow:hidden;flex-shrink:0"><div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#0B1E3D,#00C9A7)"></div><div style="font-size:8px;font-weight:700;color:#0B1E3D;letter-spacing:.4px">CHECK® READY OR NOT</div><div style="height:1px;background:#e5e7eb;margin:6px 0"></div><div style="font-size:13px;font-weight:700;color:#0B1E3D;margin-bottom:2px">Shift Audit Record</div><div style="font-size:8px;color:#6b7280;margin-bottom:9px">Generated: 7 May 2026 • 16:01</div><div style="font-size:8px;font-weight:700;color:#0B1E3D;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">Worker</div><div style="font-size:9px;color:#374151;margin-bottom:8px">Ahmed Mohamed • Badge #A-0041<br>Central Kitchen, Cairo • Morning</div><div style="font-size:8px;font-weight:700;color:#0B1E3D;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">Tasks</div><div style="font-size:9px;color:#374151;margin-bottom:8px">8/8 completed • Score: 87%<br>1 incident • 1 escalation</div><div style="font-size:8px;font-weight:700;color:#0B1E3D;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">Verification</div><div style="font-family:monospace;font-size:8px;color:#6b7280;background:#f8fafc;border-radius:4px;padding:5px;margin-bottom:7px">SHA-256: a3f9c8e2d1b5…<br>GPS: 30.044°N 31.235°E<br>Signed: Ahmed M. + Tarek S.</div><div style="font-size:7px;color:#9ca3af;text-align:center">Tamper-evident • HACCP compliant</div></div><div style="flex:1;min-width:180px"><div style="background:rgba(0,201,167,.08);border:1px solid rgba(0,201,167,.2);border-radius:10px;padding:13px;margin-bottom:10px"><div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:8px">✓ Shift completed</div><div style="display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--t2)"><div style="display:flex;gap:6px"><span style="color:var(--green)">✓</span>All tasks timestamped</div><div style="display:flex;gap:6px"><span style="color:var(--green)">✓</span>Incident escalated &amp; resolved</div><div style="display:flex;gap:6px"><span style="color:var(--green)">✓</span>Digital signatures collected</div><div style="display:flex;gap:6px"><span style="color:var(--green)">✓</span>SHA-256 record created</div><div style="display:flex;gap:6px"><span style="color:var(--green)">✓</span>PDF exportable instantly</div></div></div><div style="display:flex;gap:7px"><button class="btn" onclick="goScreen(&#39;s-paths&#39;)" style="flex:1;justify-content:center;background:var(--purple)">← Paths</button><button class="btn" onclick="goScreen(&#39;s-login&#39;)" style="flex:1;justify-content:center">Platform →</button></div></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     LOGIN SCREEN
+══════════════════════════════════════════════ -->
+<div class="screen" id="s-login">
+  <div class="login-box">
+    <div class="login-logo" style="margin-bottom:24px">
+      <img src="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 280 80&#39;%3E%3Cdefs%3E%3ClinearGradient id=&#39;g1&#39; x1=&#39;0%25&#39; y1=&#39;0%25&#39; x2=&#39;100%25&#39; y2=&#39;100%25&#39;%3E%3Cstop offset=&#39;0%25&#39; stop-color=&#39;%234FC3F7&#39;/%3E%3Cstop offset=&#39;50%25&#39; stop-color=&#39;%2300C9A7&#39;/%3E%3Cstop offset=&#39;100%25&#39; stop-color=&#39;%237C4DFF&#39;/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=&#39;3&#39; y=&#39;3&#39; width=&#39;68&#39; height=&#39;68&#39; rx=&#39;14&#39; fill=&#39;%230d1117&#39; stroke=&#39;url(%23g1)&#39; stroke-width=&#39;3&#39;/%3E%3Cline x1=&#39;21&#39; y1=&#39;20&#39; x2=&#39;21&#39; y2=&#39;56&#39; stroke=&#39;%2300C9A7&#39; stroke-width=&#39;3.5&#39; stroke-linecap=&#39;round&#39;/%3E%3Cpath d=&#39;M21 38 L38 52 L54 24&#39; fill=&#39;none&#39; stroke=&#39;url(%23g1)&#39; stroke-width=&#39;3.5&#39; stroke-linecap=&#39;round&#39; stroke-linejoin=&#39;round&#39;/%3E%3Ctext x=&#39;84&#39; y=&#39;38&#39; font-family=&#39;Arial Black,Arial&#39; font-weight=&#39;900&#39; font-size=&#39;28&#39; fill=&#39;%23CBD5E1&#39;%3ECHECK%3C/text%3E%3Ctext x=&#39;86&#39; y=&#39;58&#39; font-family=&#39;Arial,sans-serif&#39; font-size=&#39;16&#39; fill=&#39;%2300C9A7&#39;%3EReady or Not%3C/text%3E%3Ctext x=&#39;234&#39; y=&#39;24&#39; font-family=&#39;Arial&#39; font-size=&#39;11&#39; fill=&#39;%23888&#39;%3E%C2%AE%3C/text%3E%3C/svg%3E" alt="CHECK Ready or Not" style="height:52px;object-fit:contain;filter:brightness(1.05)">
+    </div>
+    <button onclick="goScreen(&#39;s-paths&#39;)" style="background:none;border:none;color:var(--t3);font-size:11px;cursor:pointer;margin-bottom:12px;display:block;width:100%;text-align:center">← Back to path selector</button>
+    <div class="login-title">Welcome back</div>
+    <div class="login-sub">CHECK® Ready or Not — Frontline readiness platform</div>
+
+    <div class="fi-group">
+      <label class="fi-label">Email</label>
+      <input class="fi" type="email" value="admin@readyornot.io" placeholder="your@email.com">
+    </div>
+    <div class="fi-group" style="margin-bottom:18px">
+      <label class="fi-label">Password</label>
+      <input class="fi" type="password" value="••••••••" placeholder="Password">
+    </div>
+
+    <div style="font-size:11px;font-weight:600;color:var(--t2);margin-bottom:10px;text-transform:uppercase;letter-spacing:.4px">Sign in as</div>
+    <div class="role-grid" id="role-grid">
+      <div class="role-card sel" data-role="exec" onclick="selectRole(this)">
+        <div class="rc-icon">👔</div>
+        <div class="rc-label">Executive</div>
+        <div class="rc-sub">C-Suite / HQ</div>
+      </div>
+      <div class="role-card" data-role="mgr" onclick="selectRole(this)">
+        <div class="rc-icon">📊</div>
+        <div class="rc-label">Manager</div>
+        <div class="rc-sub">Operations</div>
+      </div>
+      <div class="role-card" data-role="sup" onclick="selectRole(this)">
+        <div class="rc-icon">👁</div>
+        <div class="rc-label">Supervisor</div>
+        <div class="rc-sub">Site lead</div>
+      </div>
+      <div class="role-card" data-role="fl" onclick="selectRole(this)">
+        <div class="rc-icon">🦺</div>
+        <div class="rc-label">Frontline</div>
+        <div class="rc-sub">Field worker</div>
+      </div>
+    </div>
+    <button class="btn-login" onclick="doLogin()">Sign In →</button>
+    <div class="login-demo-note">Prototype — tap any role and sign in to explore that view</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     APP SCREEN
+══════════════════════════════════════════════ -->
+<div class="screen" id="s-app">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="tb-logo" style="gap:0;padding:0 12px">
+      <img src="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 280 80&#39;%3E%3Cdefs%3E%3ClinearGradient id=&#39;g1&#39; x1=&#39;0%25&#39; y1=&#39;0%25&#39; x2=&#39;100%25&#39; y2=&#39;100%25&#39;%3E%3Cstop offset=&#39;0%25&#39; stop-color=&#39;%234FC3F7&#39;/%3E%3Cstop offset=&#39;50%25&#39; stop-color=&#39;%2300C9A7&#39;/%3E%3Cstop offset=&#39;100%25&#39; stop-color=&#39;%237C4DFF&#39;/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=&#39;3&#39; y=&#39;3&#39; width=&#39;68&#39; height=&#39;68&#39; rx=&#39;14&#39; fill=&#39;%230d1117&#39; stroke=&#39;url(%23g1)&#39; stroke-width=&#39;3&#39;/%3E%3Cline x1=&#39;21&#39; y1=&#39;20&#39; x2=&#39;21&#39; y2=&#39;56&#39; stroke=&#39;%2300C9A7&#39; stroke-width=&#39;3.5&#39; stroke-linecap=&#39;round&#39;/%3E%3Cpath d=&#39;M21 38 L38 52 L54 24&#39; fill=&#39;none&#39; stroke=&#39;url(%23g1)&#39; stroke-width=&#39;3.5&#39; stroke-linecap=&#39;round&#39; stroke-linejoin=&#39;round&#39;/%3E%3Ctext x=&#39;84&#39; y=&#39;38&#39; font-family=&#39;Arial Black,Arial&#39; font-weight=&#39;900&#39; font-size=&#39;28&#39; fill=&#39;%23CBD5E1&#39;%3ECHECK%3C/text%3E%3Ctext x=&#39;86&#39; y=&#39;58&#39; font-family=&#39;Arial,sans-serif&#39; font-size=&#39;16&#39; fill=&#39;%2300C9A7&#39;%3EReady or Not%3C/text%3E%3Ctext x=&#39;234&#39; y=&#39;24&#39; font-family=&#39;Arial&#39; font-size=&#39;11&#39; fill=&#39;%23888&#39;%3E%C2%AE%3C/text%3E%3C/svg%3E" alt="CHECK Ready or Not" style="height:36px;object-fit:contain;filter:brightness(1.05)">
+    </div>
+    <div class="tb-mid">
+      <div class="tb-search">
+        <span style="color:var(--t3);font-size:13px">🔍</span>
+        <input placeholder="Search sites, alerts, checklists...">
+      </div>
+      <select class="industry-sel" onchange="switchIndustry(this.value)">
+        <option value="food">🍽 Food &amp; Kitchens</option>
+        <option value="airport">✈️ Airports &amp; Transport</option>
+        <option value="facilities">🏢 Facilities</option>
+        <option value="retail">🛒 Retail</option>
+      </select>
+    </div>
+    <div class="tb-right">
+      <span class="role-badge rb-exec" id="role-badge">Executive</span>
+      <div class="notif-btn" onclick="navTo(&#39;alerts&#39;)">🔔<div class="notif-dot"></div></div>
+      <div class="avatar" id="user-avatar" style="background:var(--purple)">JA</div>
+      <div class="btng" onclick="logout()" style="font-size:10px">↩ Logout</div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sb-sec">Platform</div>
+    <div class="sb-item active" id="nav-dashboard" onclick="navTo(&#39;dashboard&#39;)"><span class="sb-icon">📊</span>Dashboard</div>
+    <div class="sb-item" id="nav-alerts" onclick="navTo(&#39;alerts&#39;)"><span class="sb-icon">🚨</span>Alerts &amp; Incidents<span class="sb-badge sb-b-red">5</span></div>
+    <div class="sb-item" id="nav-checklists" onclick="navTo(&#39;checklists&#39;)"><span class="sb-icon">✅</span>Checklists<span class="sb-badge sb-b-amber">3</span></div>
+    <div class="sb-item" id="nav-sites" onclick="navTo(&#39;sites&#39;)"><span class="sb-icon">🏢</span>Sites</div>
+    <div class="sb-item" id="nav-terminals" onclick="navTo(&#39;terminals&#39;)"><span class="sb-icon">📟</span>Terminals</div>
+    <div class="sb-item" id="nav-frontline" onclick="navTo(&#39;frontline&#39;)"><span class="sb-icon">📱</span>Frontline App</div>
+    <div class="sb-sep"></div>
+    <div class="sb-sec">Intelligence</div>
+    <div class="sb-item" id="nav-sensors" onclick="navTo(&#39;sensors&#39;)"><span class="sb-icon">📡</span>Live Sensors</div>
+    <div class="sb-item" id="nav-escalation" onclick="navTo(&#39;escalation&#39;)"><span class="sb-icon">⬆</span>Escalation</div>
+    <div class="sb-item" id="nav-analytics" onclick="navTo(&#39;analytics&#39;)"><span class="sb-icon">📈</span>Analytics</div>
+    <div class="sb-item" id="nav-audit" onclick="navTo(&#39;audit&#39;)"><span class="sb-icon">🔍</span>Audit Trail</div>
+    <div class="sb-item" id="nav-ai" onclick="navTo(&#39;ai&#39;)"><span class="sb-icon">🤖</span>AI Assistant</div>
+    <div class="sb-sep"></div>
+    <div class="sb-sec">Configuration</div>
+    <div class="sb-item" id="nav-onboarding" onclick="navTo(&#39;onboarding&#39;)"><span class="sb-icon">🏗</span>New Site</div>
+    <div class="sb-item" id="nav-export" onclick="navTo(&#39;export&#39;)"><span class="sb-icon">📄</span>Audit Export</div>
+    <div class="sb-item" id="nav-roi" onclick="navTo(&#39;roi&#39;)"><span class="sb-icon">💰</span>ROI Calculator</div>
+    <div class="sb-item" id="nav-settings" onclick="navTo(&#39;settings&#39;)"><span class="sb-icon">⚙</span>Settings</div>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main" id="main-content">
+
+    <!-- ── DASHBOARD ── -->
+    <div class="page active" id="p-dashboard">
+      <div class="ph">
+        <div><div class="pt">Operations Dashboard</div><div class="ps" id="dash-sub">Enterprise-wide · All sites · Real-time</div></div>
+        <button class="btn" onclick="navTo(&#39;export&#39;)">📄 Export Report</button>
+      </div>
+      <div class="g4">
+        <div class="metric"><div class="mlb">Readiness</div><div class="mv" style="color:var(--accent)">87%</div><div class="msb" style="color:var(--green)">▲ 4.2% vs last week</div></div>
+        <div class="metric"><div class="mlb">Open Alerts</div><div class="mv" style="color:var(--red)">12</div><div class="msb">3 critical · 9 warnings</div></div>
+        <div class="metric"><div class="mlb">Checks Today</div><div class="mv">1,284</div><div class="msb" style="color:var(--green)">▲ 18% vs yesterday</div></div>
+        <div class="metric"><div class="mlb">Compliance</div><div class="mv" style="color:var(--accent)">94.2%</div><div class="msb">Above 90% target</div></div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="sh"><div class="st">Site Readiness</div><button class="btng" onclick="navTo(&#39;sites&#39;)">View all →</button></div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>🍽 Central Kitchen — Cairo</span><span style="color:var(--green);font-weight:700">96%</span></div><div class="prog"><div class="pf gg" style="width:96%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>✈️ Terminal 2 — Cairo Int'l</span><span style="color:var(--green);font-weight:700">91%</span></div><div class="prog"><div class="pf gg" style="width:91%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>🏢 HQ Facilities — Downtown</span><span style="color:var(--amber);font-weight:700">74%</span></div><div class="prog"><div class="pf ga" style="width:74%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>🛒 Retail Hub — Maadi</span><span style="color:var(--red);font-weight:700">61%</span></div><div class="prog"><div class="pf gr" style="width:61%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>🏨 Alexandria Hotel</span><span style="color:var(--green);font-weight:700">89%</span></div><div class="prog"><div class="pf gg" style="width:89%"></div></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="sh"><div class="st">Critical Alerts</div><button class="btng" onclick="navTo(&#39;alerts&#39;)">View all →</button></div>
+          <div class="alert-card ac-r"><div class="ac-title">🚨 Fridge #3 — Temperature Breach 9.2°C</div><div class="ac-desc">Threshold ≤4°C · Sensor WIF-3 · 47 mins unresolved</div><div class="ac-meta"><span>Central Kitchen</span><span>Now</span></div></div>
+          <div class="alert-card ac-a"><div class="ac-title">⚠ Washroom B7 — Restocking Overdue</div><div class="ac-desc">Not checked in 3h 20m · Gate B7</div><div class="ac-meta"><span>Terminal 2</span><span>3h ago</span></div></div>
+          <div class="alert-card ac-b"><div class="ac-title">ℹ Shift Sign-off Pending</div><div class="ac-desc">2 staff pending end-of-shift sign-off</div><div class="ac-meta"><span>HQ Facilities</span><span>Due 16:00</span></div></div>
+        </div>
+      </div>
+      <div class="g3">
+        <div class="card" style="cursor:pointer" onclick="navTo(&#39;checklists&#39;)"><div style="font-size:22px;margin-bottom:7px">✅</div><div style="font-size:13px;font-weight:600;margin-bottom:3px">Checklists</div><div style="font-size:11px;color:var(--t2)">72 templates · 3 pending</div><div class="prog" style="margin-top:8px"><div class="pf gg" style="width:83%"></div></div><div style="font-size:10px;color:var(--t3);margin-top:3px">83% complete today</div></div>
+        <div class="card" style="cursor:pointer" onclick="navTo(&#39;sensors&#39;)"><div style="font-size:22px;margin-bottom:7px">📡</div><div style="font-size:13px;font-weight:600;margin-bottom:3px">Live Sensors</div><div style="font-size:11px;color:var(--t2)">6 devices · 2 alerts</div><div class="prog" style="margin-top:8px"><div class="pf gr" style="width:33%"></div></div><div style="font-size:10px;color:var(--t3);margin-top:3px">2/6 in alert state</div></div>
+        <div class="card" style="cursor:pointer" onclick="navTo(&#39;analytics&#39;)"><div style="font-size:22px;margin-bottom:7px">📈</div><div style="font-size:13px;font-weight:600;margin-bottom:3px">Analytics</div><div style="font-size:11px;color:var(--t2)">7 AI flags · Trends</div><div class="prog" style="margin-top:8px"><div class="pf gb" style="width:94%"></div></div><div style="font-size:10px;color:var(--t3);margin-top:3px">94.2% monthly compliance</div></div>
+      </div>
+    </div>
+
+    <!-- ── ALERTS ── -->
+    <div class="page" id="p-alerts">
+      <div class="ph"><div><div class="pt">Alerts &amp; Incidents</div><div class="ps">Live monitoring · Auto-escalation · Resolution tracking</div></div><button class="btn">+ New Incident</button></div>
+      <div class="g4">
+        <div class="metric"><div class="mlb">Critical</div><div class="mv" style="color:var(--red)">3</div></div>
+        <div class="metric"><div class="mlb">Warnings</div><div class="mv" style="color:var(--amber)">9</div></div>
+        <div class="metric"><div class="mlb">Resolved Today</div><div class="mv" style="color:var(--green)">24</div></div>
+        <div class="metric"><div class="mlb">Avg. Resolution</div><div class="mv">18m</div></div>
+      </div>
+      <div class="alert-card ac-r">
+        <div class="ac-title">🚨 CRITICAL — Walk-in Fridge #3 Temperature Breach</div>
+        <div class="ac-desc">Sensor WIF-3 reading 9.2°C for 47 minutes. Safe limit ≤4°C. Food safety violation risk. Supervisor notified.</div>
+        <div class="ac-meta"><span>Central Kitchen Cairo</span><span>Triggered 15:13</span><span>Unresolved — 47m</span></div>
+        <div style="margin-top:9px;display:flex;gap:6px">
+          <button class="btnr" style="font-size:11px" onclick="resolveAlert(this)">✓ Resolve</button>
+          <button class="btng" style="font-size:11px" onclick="navTo(&#39;escalation&#39;)">⬆ Escalation →</button>
+        </div>
+      </div>
+      <div class="alert-card ac-r">
+        <div class="ac-title">🚨 CRITICAL — Retail Maadi: Multiple Checks Missed</div>
+        <div class="ac-desc">4 scheduled checks missed since opening. Store compliance 61%. No device check-ins.</div>
+        <div class="ac-meta"><span>Retail Hub Maadi</span><span>Triggered 08:30</span><span>Unresolved — 7.5h</span></div>
+        <div style="margin-top:9px"><button class="btnr" style="font-size:11px" onclick="resolveAlert(this)">✓ Resolve</button></div>
+      </div>
+      <div class="alert-card ac-a">
+        <div class="ac-title">⚠ Washroom B7 — Restocking Overdue (3h 40m)</div>
+        <div class="ac-desc">Soap dispenser sensor empty. Passenger complaint via QR feedback.</div>
+        <div class="ac-meta"><span>Terminal 2</span><span>Triggered 12:20</span></div>
+        <div style="margin-top:9px"><button class="btng" style="font-size:11px">Assign Staff</button></div>
+      </div>
+      <div class="alert-card ac-a">
+        <div class="ac-title">⚠ HACCP Log Irregularity — Morning Session</div>
+        <div class="ac-desc">Chicken prep area 12°C at 07:30. Recheck at 08:00 showed 3°C. Possible spike or logging error.</div>
+        <div class="ac-meta"><span>Central Kitchen</span><span>Today 07:30</span></div>
+      </div>
+      <div class="alert-card ac-b">
+        <div class="ac-title">ℹ Shift Handover Sign-off Pending</div>
+        <div class="ac-desc">2 frontline staff yet to complete end-of-shift digital sign-off. 15 minutes until deadline.</div>
+        <div class="ac-meta"><span>HQ Facilities</span><span>Due 16:00</span></div>
+      </div>
+    </div>
+
+    <!-- ── CHECKLISTS ── -->
+    <div class="page" id="p-checklists">
+      <div class="ph"><div><div class="pt">Checklists &amp; Inspections</div><div class="ps">Active templates · Real-time sign-off · Audit-ready</div></div><div style="display:flex;gap:7px"><button class="btng">+ Template</button><button class="btn">New Inspection</button></div></div>
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab(this,&#39;t-active&#39;)">Active (3)</button>
+        <button class="tab" onclick="switchTab(this,&#39;t-templates&#39;)">Templates (72)</button>
+        <button class="tab" onclick="switchTab(this,&#39;t-history&#39;)">History</button>
+      </div>
+      <div class="tp active" id="t-active">
+        <div class="card" style="margin-bottom:10px">
+          <div class="sh"><div><div style="font-size:12px;font-weight:700">🍳 Kitchen Opening — HACCP</div><div style="font-size:10px;color:var(--t3);margin-top:2px">Central Kitchen Cairo · Due 07:00 · Ahmed M.</div></div><div style="display:flex;align-items:center;gap:7px"><span class="status sa"><span class="sdot"></span>In Progress</span><span style="font-size:11px;color:var(--t2)" id="cl-prog">5/8</span></div></div>
+          <div class="prog" style="margin-bottom:10px"><div class="pf ga" id="cl-pbar" style="width:62%"></div></div>
+          <div>
+            <div class="cl-row"><div class="cl-ck done">✓</div><div class="cl-txt done">Check &amp; log fridge temperatures</div><div style="font-size:10px;color:var(--t3)">06:14</div></div>
+            <div class="cl-row"><div class="cl-ck done">✓</div><div class="cl-txt done">Sanitize all prep surfaces</div><div style="font-size:10px;color:var(--t3)">06:18</div></div>
+            <div class="cl-row"><div class="cl-ck done">✓</div><div class="cl-txt done">Verify PPE availability</div><div style="font-size:10px;color:var(--t3)">06:21</div></div>
+            <div class="cl-row"><div class="cl-ck done">✓</div><div class="cl-txt done">Check allergen separation</div><div style="font-size:10px;color:var(--t3)">06:25</div></div>
+            <div class="cl-row"><div class="cl-ck done">✓</div><div class="cl-txt done">Confirm delivery receipt</div><div style="font-size:10px;color:var(--t3)">06:30</div></div>
+            <div class="cl-row" id="cli5"><div class="cl-ck"></div><div class="cl-txt">Deep-clean fryer (weekly)</div><div class="cl-actions"><button class="cl-btn p" onclick="clMark(event,&#39;p&#39;,5)">Pass</button><button class="cl-btn f" onclick="clMark(event,&#39;f&#39;,5)">Fail</button></div></div>
+            <div class="cl-row" id="cli6"><div class="cl-ck"></div><div class="cl-txt">Update HACCP temperature log</div><div class="cl-actions"><button class="cl-btn p" onclick="clMark(event,&#39;p&#39;,6)">Pass</button><button class="cl-btn f" onclick="clMark(event,&#39;f&#39;,6)">Fail</button></div></div>
+            <div class="cl-row" id="cli7"><div class="cl-ck"></div><div class="cl-txt">Supervisor HACCP sign-off</div><div class="cl-actions"><button class="cl-btn p" onclick="clMark(event,&#39;p&#39;,7)">Pass</button><button class="cl-btn f" onclick="clMark(event,&#39;f&#39;,7)">Fail</button></div></div>
+          </div>
+        </div>
+        <div class="card" style="border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.04)">
+          <div class="sh"><div><div style="font-size:12px;font-weight:700">✈️ Gate B7 Washroom Hourly Check</div><div style="font-size:10px;color:var(--t3);margin-top:2px">Terminal 2 · Overdue by 3h 20m · Unassigned</div></div><span class="status sr"><span class="sdot"></span>Overdue</span></div>
+          <div style="font-size:12px;color:var(--t2);margin-bottom:9px">0 of 6 checks completed · Escalation sent to supervisor</div>
+          <button class="btn" style="font-size:11px;padding:5px 10px">Assign Staff</button>
+        </div>
+      </div>
+      <div class="tp" id="t-templates">
+        <div class="card"><table class="tbl"><thead><tr><th>Template</th><th>Industry</th><th>Frequency</th><th>Items</th><th>Last Used</th></tr></thead><tbody>
+          <tr onclick=""><td style="color:var(--t);font-weight:600">Kitchen Opening Procedure</td><td><span class="status sb2">Food</span></td><td>Daily</td><td>8</td><td>Today</td></tr>
+          <tr><td style="color:var(--t);font-weight:600">Washroom Hourly Round</td><td><span class="status sb2">Airport</span></td><td>Hourly</td><td>6</td><td>Today</td></tr>
+          <tr><td style="color:var(--t);font-weight:600">HACCP Temperature Log</td><td><span class="status sb2">Food</span></td><td>2x daily</td><td>12</td><td>Today</td></tr>
+          <tr><td style="color:var(--t);font-weight:600">Gate Pre-Flight Check</td><td><span class="status sb2">Airport</span></td><td>Per flight</td><td>15</td><td>2h ago</td></tr>
+          <tr><td style="color:var(--t);font-weight:600">Store Opening Checklist</td><td><span class="status sb2">Retail</span></td><td>Daily</td><td>10</td><td>Yesterday</td></tr>
+          <tr><td style="color:var(--t);font-weight:600">Office Facilities Monthly Audit</td><td><span class="status sb2">Facilities</span></td><td>Monthly</td><td>32</td><td>3 days ago</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="tp" id="t-history">
+        <div class="card"><table class="tbl"><thead><tr><th>Checklist</th><th>Site</th><th>Completed By</th><th>Score</th><th>Time</th><th>Status</th></tr></thead><tbody>
+          <tr><td style="color:var(--t)">Kitchen Closing</td><td>Central Kitchen</td><td>Ahmed M.</td><td>100%</td><td>Yesterday 22:00</td><td><span class="status sg"><span class="sdot"></span>Passed</span></td></tr>
+          <tr><td style="color:var(--t)">HACCP AM Log</td><td>Central Kitchen</td><td>Sara F.</td><td>88%</td><td>Today 07:30</td><td><span class="status sa"><span class="sdot"></span>Issues</span></td></tr>
+          <tr><td style="color:var(--t)">Washroom B5</td><td>Terminal 2</td><td>Mohamed K.</td><td>100%</td><td>Today 09:00</td><td><span class="status sg"><span class="sdot"></span>Passed</span></td></tr>
+          <tr><td style="color:var(--t)">Store Opening</td><td>Retail Maadi</td><td>Dina R.</td><td>61%</td><td>Today 08:00</td><td><span class="status sr"><span class="sdot"></span>Failed</span></td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+
+    <!-- ── SITES ── -->
+    <div class="page" id="p-sites">
+      <div class="ph"><div><div class="pt">Site Management</div><div class="ps">All facilities · Multi-industry · Live status</div></div><button class="btn" onclick="navTo(&#39;onboarding&#39;)">+ Add Site</button></div>
+      <div class="card"><table class="tbl"><thead><tr><th>Site</th><th>Industry</th><th>Readiness</th><th>Alerts</th><th>Staff On</th><th>Last Check</th><th>Status</th></tr></thead><tbody>
+        <tr><td style="color:var(--t);font-weight:600">Central Kitchen — Cairo</td><td><span class="status sb2">Food</span></td><td><div style="display:flex;align-items:center;gap:7px"><div class="prog" style="width:70px"><div class="pf gg" style="width:96%"></div></div><span style="color:var(--green);font-size:11px;font-weight:700">96%</span></div></td><td><span style="color:var(--red)">1 critical</span></td><td>3</td><td>6m ago</td><td><span class="status sg"><span class="sdot"></span>Live</span></td></tr>
+        <tr><td style="color:var(--t);font-weight:600">Terminal 2 — Cairo Int'l</td><td><span class="status sb2">Airport</span></td><td><div style="display:flex;align-items:center;gap:7px"><div class="prog" style="width:70px"><div class="pf gg" style="width:91%"></div></div><span style="color:var(--green);font-size:11px;font-weight:700">91%</span></div></td><td><span style="color:var(--amber)">2 warn</span></td><td>9</td><td>2m ago</td><td><span class="status sg"><span class="sdot"></span>Live</span></td></tr>
+        <tr><td style="color:var(--t);font-weight:600">HQ Facilities — Downtown</td><td><span class="status sb2">Facilities</span></td><td><div style="display:flex;align-items:center;gap:7px"><div class="prog" style="width:70px"><div class="pf ga" style="width:74%"></div></div><span style="color:var(--amber);font-size:11px;font-weight:700">74%</span></div></td><td><span style="color:var(--amber)">1 warn</span></td><td>2</td><td>18m ago</td><td><span class="status sg"><span class="sdot"></span>Live</span></td></tr>
+        <tr><td style="color:var(--t);font-weight:600">Retail Hub — Maadi</td><td><span class="status sb2">Retail</span></td><td><div style="display:flex;align-items:center;gap:7px"><div class="prog" style="width:70px"><div class="pf gr" style="width:61%"></div></div><span style="color:var(--red);font-size:11px;font-weight:700">61%</span></div></td><td><span style="color:var(--red)">1 critical</span></td><td>2</td><td>2h ago</td><td><span class="status sr"><span class="sdot"></span>Alert</span></td></tr>
+        <tr><td style="color:var(--t);font-weight:600">Alexandria Hotel</td><td><span class="status sb2">Hotel</span></td><td><div style="display:flex;align-items:center;gap:7px"><div class="prog" style="width:70px"><div class="pf gg" style="width:89%"></div></div><span style="color:var(--green);font-size:11px;font-weight:700">89%</span></div></td><td>—</td><td>2</td><td>10m ago</td><td><span class="status sg"><span class="sdot"></span>Live</span></td></tr>
+      </tbody></table></div>
+    </div>
+
+    <!-- ── TERMINALS ── -->
+    <div class="page" id="p-terminals">
+      <div class="ph"><div><div class="pt">Smart Terminals</div><div class="ps">Purpose-built e-ink devices · NFC/QR access · Offline-first</div></div><button class="btn">+ Add Device</button></div>
+      <div class="t-wrap">
+        <div style="text-align:center">
+          <div class="terminal" style="width:155px" onclick="tapNFC(&#39;c&#39;)">
+            <div class="t-hdr"><span class="t-brand">CHECK</span><span class="status sg" style="font-size:7px"><span class="sdot"></span>Online</span></div>
+            <div class="t-scr">
+              <div style="font-size:7px;color:var(--t3);text-align:center;margin-bottom:5px">COMPACT CHECKPOINT</div>
+              <div class="t-nfc-zone" id="tnfc-c"><div style="font-size:18px;margin-bottom:3px">📶</div><div style="font-size:8px;color:var(--t2)">Tap NFC badge<br>or scan QR</div></div>
+              <div style="font-size:9px;color:var(--t2);text-align:center;margin-top:5px" id="tstat-c">Station ready</div>
+              <button class="nfc-tap" onclick="tapNFC(&#39;c&#39;);event.stopPropagation()">Tap NFC →</button>
+            </div>
+            <div class="t-sz">4.2" E-ink · NFC/QR</div>
+            <div class="t-foot"><span class="t-nav">✓</span><span class="t-nav">👤</span><span class="t-nav">🔔</span></div>
+          </div>
+          <div style="font-size:11px;font-weight:600;margin-top:7px">Compact Checkpoint</div>
+          <div style="font-size:10px;color:var(--t3)">Quick status</div>
+        </div>
+        <div style="text-align:center">
+          <div class="terminal" style="width:195px" onclick="tapNFC(&#39;s&#39;)">
+            <div class="t-hdr"><span class="t-brand">CHECK</span><div style="font-size:8px;color:var(--t2)">Kitchen</div></div>
+            <div class="t-scr">
+              <div style="font-size:7px;color:var(--t3);text-align:center;margin-bottom:5px">STANDARD CHECKLIST TERMINAL</div>
+              <div id="tnfc-s" class="t-nfc-zone"><div style="font-size:18px;margin-bottom:3px">🏷</div><div style="font-size:8px;color:var(--t2)">NFC or QR to begin</div><button class="nfc-tap" style="margin-top:5px" onclick="tapNFC(&#39;s&#39;);event.stopPropagation()">Tap NFC →</button></div>
+              <div id="tcl-s" style="display:none">
+                <div style="font-size:9px;font-weight:700;color:var(--accent);margin-bottom:5px">Kitchen Hygiene Check</div>
+                <div style="display:flex;gap:2px;margin-bottom:5px"><div style="flex:1;height:2px;border-radius:1px;background:var(--green)"></div><div style="flex:1;height:2px;border-radius:1px;background:var(--green)"></div><div style="flex:1;height:2px;border-radius:1px;background:var(--accent)"></div><div style="flex:1;height:2px;border-radius:1px;background:var(--bd2)"></div><div style="flex:1;height:2px;border-radius:1px;background:var(--bd2)"></div></div>
+                <div style="font-size:9px;color:var(--t2);line-height:2.2">
+                  <div>✓ Temperature Check</div><div>✓ Sanitation Check</div>
+                  <div onclick="this.innerHTML=&#39;✓ Cleaning Condition&#39;;this.style.color=&#39;var(--green)&#39;" style="cursor:pointer">☐ Cleaning ← tap</div>
+                  <div onclick="this.innerHTML=&#39;✓ PPE Compliance&#39;;this.style.color=&#39;var(--green)&#39;" style="cursor:pointer">☐ PPE ← tap</div>
+                </div>
+              </div>
+            </div>
+            <div class="t-sz">6.0" E-ink · Touch Optional</div>
+            <div class="t-foot"><span class="t-nav">✓</span><span class="t-nav">👤</span><span class="t-nav">⚠</span><span class="t-nav">🔔</span></div>
+          </div>
+          <div style="font-size:11px;font-weight:600;margin-top:7px">Standard Checklist</div>
+          <div style="font-size:10px;color:var(--t3)">Guided inspections</div>
+        </div>
+        <div style="text-align:center">
+          <div class="terminal" style="width:255px" onclick="tapNFC(&#39;r&#39;)">
+            <div class="t-hdr"><span class="t-brand">CHECK RoN</span><span class="status sg" style="font-size:7px"><span class="sdot"></span>Live</span></div>
+            <div class="t-scr" style="min-height:210px">
+              <div style="font-size:7px;color:var(--t3);margin-bottom:5px">RICH WORKFLOW TERMINAL · Terminal 2</div>
+              <div id="tnfc-r" class="t-nfc-zone"><div style="font-size:18px;margin-bottom:3px">📱</div><div style="font-size:8px;color:var(--t2)">Multi-function — Tasks · Maps · Alerts</div><button class="nfc-tap" style="margin-top:5px" onclick="tapNFC(&#39;r&#39;);event.stopPropagation()">Tap NFC →</button></div>
+              <div id="tdash-r" style="display:none">
+                <div style="display:flex;gap:4px;margin-bottom:6px">
+                  <div style="flex:1;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2);border-radius:5px;padding:5px;text-align:center"><div style="font-size:12px;font-weight:700;color:var(--green)">92%</div><div style="font-size:7px;color:var(--t3)">Ready</div></div>
+                  <div style="flex:1;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);border-radius:5px;padding:5px;text-align:center"><div style="font-size:12px;font-weight:700;color:var(--red)">3</div><div style="font-size:7px;color:var(--t3)">Alerts</div></div>
+                  <div style="flex:1;background:rgba(0,201,167,.1);border:1px solid rgba(0,201,167,.2);border-radius:5px;padding:5px;text-align:center"><div style="font-size:12px;font-weight:700;color:var(--accent)">12/15</div><div style="font-size:7px;color:var(--t3)">Tasks</div></div>
+                </div>
+                <div style="background:#0d1b2e;border-radius:5px;padding:7px;height:65px;position:relative;overflow:hidden;margin-bottom:5px">
+                  <div style="font-size:7px;color:var(--t3);margin-bottom:3px">FLOOR MAP · Level 2</div>
+                  <div style="position:absolute;width:7px;height:7px;border-radius:50%;background:var(--green);top:20px;left:18px;animation:pulse-g 2s infinite"></div>
+                  <div style="position:absolute;width:7px;height:7px;border-radius:50%;background:var(--red);top:35px;left:65px;animation:pulse-r 1s infinite"></div>
+                  <div style="position:absolute;width:7px;height:7px;border-radius:50%;background:var(--amber);top:18px;left:125px"></div>
+                </div>
+                <div style="font-size:8px;color:var(--red);background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);border-radius:4px;padding:3px 6px">⚠ Washroom B7 — Soap empty</div>
+              </div>
+            </div>
+            <div class="t-sz">10.1" E-ink + Touch · Multi-function</div>
+            <div class="t-foot"><span class="t-nav">🏠</span><span class="t-nav">✓</span><span class="t-nav">🗺</span><span class="t-nav">⚠</span><span class="t-nav">🔔</span></div>
+          </div>
+          <div style="font-size:11px;font-weight:600;margin-top:7px">Rich Workflow Terminal</div>
+          <div style="font-size:10px;color:var(--t3)">Tasks · Maps · Alerts</div>
+        </div>
+      </div>
+      <div style="margin-top:18px">
+        <div class="card"><table class="tbl"><thead><tr><th>Device ID</th><th>Type</th><th>Location</th><th>Last Reading</th><th>Status</th><th>Battery</th></tr></thead><tbody>
+          <tr><td style="color:var(--t);font-family:monospace">WIF-3</td><td>Temp Sensor</td><td>Walk-in Fridge #3</td><td><span style="color:var(--red);font-weight:700">9.2°C ⚠</span></td><td><span class="status sr"><span class="sdot"></span>Alert</span></td><td>78%</td></tr>
+          <tr><td style="color:var(--t);font-family:monospace">WIF-1</td><td>Temp Sensor</td><td>Walk-in Fridge #1</td><td>2.8°C ✓</td><td><span class="status sg"><span class="sdot"></span>Normal</span></td><td>91%</td></tr>
+          <tr><td style="color:var(--t);font-family:monospace">SOAP-B7</td><td>Dispenser</td><td>Gate B7 Washroom</td><td>Empty ⚠</td><td><span class="status sr"><span class="sdot"></span>Alert</span></td><td>45%</td></tr>
+          <tr><td style="color:var(--t);font-family:monospace">QR-KIT-01</td><td>QR Check-in</td><td>Kitchen Entry</td><td>Last scan 06:30</td><td><span class="status sg"><span class="sdot"></span>Active</span></td><td>—</td></tr>
+          <tr><td style="color:var(--t);font-family:monospace">FRZ-1</td><td>Temp Sensor</td><td>Freezer #1</td><td>-18.2°C ✓</td><td><span class="status sg"><span class="sdot"></span>Normal</span></td><td>62%</td></tr>
+          <tr><td style="color:var(--t);font-family:monospace">AIR-T2</td><td>Air Quality</td><td>Terminal 2 Gate B7</td><td>AQI 22 (Good)</td><td><span class="status sg"><span class="sdot"></span>Normal</span></td><td>88%</td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+
+    <!-- ── FRONTLINE APP ── -->
+    <div class="page" id="p-frontline">
+      <div class="ph"><div><div class="pt">Frontline Mobile View</div><div class="ps">What staff see on their phones · Tap tasks to complete them</div></div></div>
+      <div style="display:flex;gap:20px;flex-wrap:wrap">
+        <div class="phone-frame">
+          <div class="ph-status"><span>9:41</span><span>📶 🔋87%</span></div>
+          <div class="ph-header">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div><div style="font-size:14px;font-weight:700;color:#fff">CHECK Ready or Not</div><div style="font-size:10px;color:var(--t2)">Central Kitchen · Cairo</div></div>
+              <span class="status sg" style="font-size:9px"><span class="sdot"></span>On Duty</span>
+            </div>
+          </div>
+          <div class="ph-body">
+            <div class="fl-hero">
+              <div class="fl-score" id="fl-score">83%</div>
+              <div style="font-size:10px;color:var(--t2)">Your Readiness Today</div>
+              <div style="font-size:9px;color:var(--t3);margin-top:3px" id="fl-done-lbl">5 of 8 checks complete</div>
+            </div>
+            <div style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);border-radius:9px;padding:8px 10px;margin-bottom:8px;font-size:11px;color:var(--red);display:flex;gap:6px">🚨 <span>Fridge #3 temp alert — tap to respond</span></div>
+            <div style="font-size:9px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px">Today's Tasks</div>
+            <div class="fl-task done" id="flt0" onclick="flTap(0)"><div style="display:flex;align-items:center;gap:7px"><div class="fl-ck done">✓</div><div style="font-size:11px;font-weight:600;color:var(--t);flex:1">Fridge temperature check</div><span style="font-size:9px;padding:1px 6px;border-radius:8px;background:rgba(239,68,68,.15);color:var(--red);font-weight:700">HIGH</span></div><div style="font-size:10px;color:var(--t3);padding-left:25px;margin-top:3px">✓ 06:14 · Photo attached</div></div>
+            <div class="fl-task done" id="flt1" onclick="flTap(1)"><div style="display:flex;align-items:center;gap:7px"><div class="fl-ck done">✓</div><div style="font-size:11px;font-weight:600;color:var(--t);flex:1">Sanitize prep surfaces</div></div><div style="font-size:10px;color:var(--t3);padding-left:25px;margin-top:3px">✓ 06:18</div></div>
+            <div class="fl-task done" id="flt2" onclick="flTap(2)"><div style="display:flex;align-items:center;gap:7px"><div class="fl-ck done">✓</div><div style="font-size:11px;font-weight:600;color:var(--t);flex:1">PPE availability check</div></div><div style="font-size:10px;color:var(--t3);padding-left:25px;margin-top:3px">✓ 06:21</div></div>
+            <div class="fl-task done" id="flt3" onclick="flTap(3)"><div style="display:flex;align-items:center;gap:7px"><div class="fl-ck done">✓</div><div style="font-size:11px;font-weight:600;color:var(--t);flex:1">Check expiry dates</div></div><div style="font-size:10px;color:var(--t3);padding-left:25px;margin-top:3px">✓ 06:25</div></div>
+            <div class="fl-task done" id="flt4" onclick="flTap(4)"><div style="display:flex;align-items:center;gap:7px"><div class="fl-ck done">✓</div><div style="font-size:11px;font-weight:600;color:var(--t);flex:1">Delivery receipt logged</div></div><div style="font-size:10px;color:var(--t3);padding-left:25px;margin-top:3px">✓ 06:30</div></div>
+            <div class="fl-task" id="flt5" onclick="flTap(5)"><div style="display:flex;align-items:center;gap:7px"><div class="fl-ck" id="flck5"></div><div style="font-size:11px;font-weight:600;color:var(--t);flex:1">Deep-clean fryer</div><span style="font-size:9px;padding:1px 6px;border-radius:8px;background:rgba(245,158,11,.15);color:var(--amber);font-weight:700">MED</span></div><div style="font-size:10px;color:var(--t3);padding-left:25px;margin-top:3px" id="flm5">Tap to complete · Requires photo</div></div>
+            <div class="fl-task" id="flt6" onclick="flTap(6)"><div style="display:flex;align-items:center;gap:7px"><div class="fl-ck" id="flck6" style="border-color:var(--red)"></div><div style="font-size:11px;font-weight:600;color:var(--t);flex:1">Update HACCP log</div><span style="font-size:9px;padding:1px 6px;border-radius:8px;background:rgba(239,68,68,.15);color:var(--red);font-weight:700">HIGH</span></div><div style="font-size:10px;color:var(--red);padding-left:25px;margin-top:3px" id="flm6">⚠ Overdue by 15m</div></div>
+            <div class="fl-task" id="flt7" onclick="flTap(7)"><div style="display:flex;align-items:center;gap:7px"><div class="fl-ck" id="flck7"></div><div style="font-size:11px;font-weight:600;color:var(--t);flex:1">Supervisor sign-off</div></div><div style="font-size:10px;color:var(--t3);padding-left:25px;margin-top:3px" id="flm7">Due 16:00 · Digital signature</div></div>
+          </div>
+          <div class="pn-bar">
+            <div class="pn-btn active"><div style="font-size:16px">🏠</div>Home</div>
+            <div class="pn-btn"><div style="font-size:16px">📋</div>Tasks</div>
+            <div class="pn-btn"><div style="font-size:16px">🔔</div>Alerts</div>
+            <div class="pn-btn"><div style="font-size:16px">👤</div>Me</div>
+          </div>
+        </div>
+        <div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:10px">
+          <div class="card"><div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:8px">Tap tasks on the phone →</div><div style="font-size:11px;color:var(--t2);line-height:1.7">Each tap marks the item complete with a live timestamp, syncs to the dashboard in real-time, and updates the readiness score instantly.</div></div>
+          <div class="card"><div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:10px">Live Shift Stats</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--t2)">Checks completed</span><span style="color:var(--green);font-weight:700" id="fl-stat-done">5 / 8</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--t2)">Overdue</span><span style="color:var(--red);font-weight:700" id="fl-stat-ov">1</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--t2)">Readiness score</span><span style="color:var(--accent);font-weight:700" id="fl-stat-pct">83%</span></div>
+              <div class="prog"><div class="pf gg" id="fl-stat-bar" style="width:83%"></div></div>
+            </div>
+          </div>
+          <div class="card"><div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:8px">Mobile features</div>
+            <div style="font-size:11px;color:var(--t2);line-height:1.9">
+              📶 Offline mode — syncs when reconnected<br>📷 Photo &amp; GPS proof of completion<br>🔔 Push alerts for critical incidents<br>✍ Digital signature for sign-off<br>🌐 English &amp; Arabic (RTL) support
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SENSORS ── -->
+    <div class="page" id="p-sensors">
+      <div class="ph"><div><div class="pt">Live Sensor Feed</div><div class="ps">Real-time IoT data · Auto-refreshing · <span style="color:var(--green)">● 6 devices online</span></div></div><button class="btn">+ Add Sensor</button></div>
+      <div class="g3" id="sensor-grid-main"></div>
+      <div class="card"><div class="sh"><div class="st" style="font-size:12px">Live Event Feed</div><span class="status sg" style="font-size:9px"><span class="sdot"></span>Streaming</span></div><div id="feed-main" style="max-height:160px;overflow-y:auto;scrollbar-width:thin"></div></div>
+    </div>
+
+    <!-- ── ESCALATION ── -->
+    <div class="page" id="p-escalation">
+      <div class="ph"><div><div class="pt">Escalation Workflow</div><div class="ps">Automated multi-level escalation · SLA tracking · Audit trail</div></div><button class="btng">⚙ Configure Policy</button></div>
+      <div class="g2">
+        <div>
+          <div style="background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.25);border-radius:10px;padding:14px;margin-bottom:12px">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+              <div><div style="font-size:13px;font-weight:700;color:var(--t);margin-bottom:4px">🚨 Fridge #3 — Temperature Breach</div><div style="font-size:11px;color:var(--t2);margin-bottom:8px">9.2°C · Threshold ≤4°C · Central Kitchen</div><div style="display:flex;gap:6px"><span class="status sr"><span class="sdot"></span>Unresolved</span><span class="status sa"><span class="sdot"></span>Level 2 Active</span></div></div>
+              <div style="text-align:center;flex-shrink:0"><div style="font-size:9px;color:var(--t3);margin-bottom:2px">Escalates in</div><div style="font-size:20px;font-weight:800;color:var(--red);font-variant-numeric:tabular-nums" id="esc-cd-main">07:42</div></div>
+            </div>
+            <div style="display:flex;gap:6px;margin-top:10px">
+              <button class="btnr" style="font-size:11px" onclick="ackEsc()">Acknowledge</button>
+              <button class="btn" style="font-size:11px;padding:5px 10px" onclick="escalNow()">⬆ Escalate Now</button>
+              <button class="btng" style="font-size:11px" onclick="resolveAlert(this)">✓ Resolve</button>
+            </div>
+          </div>
+          <div class="card">
+            <div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:8px">SLA Performance</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span style="color:var(--t2)">Critical resolved &lt;15m</span><span style="color:var(--green);font-weight:700">8/10</span></div><div class="prog"><div class="pf gg" style="width:80%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span style="color:var(--t2)">Warnings resolved &lt;60m</span><span style="color:var(--accent);font-weight:700">14/16</span></div><div class="prog"><div class="pf gb" style="width:87%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span style="color:var(--t2)">Avg. resolution time</span><span style="color:var(--t);font-weight:700">18m</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:14px">Escalation Ladder — Fridge #3</div>
+          <div class="esc-node"><div class="esc-c e-done">✓</div><div class="esc-body"><div class="esc-title">Level 1 — Frontline (Ahmed M.)</div><div class="esc-desc">Push notification + in-app banner delivered</div><div class="esc-time">15:13 · No response → auto-escalated 15:23</div></div></div>
+          <div class="esc-node" id="esc-l2-main"><div class="esc-c e-active" id="esc-n2-main">!</div><div class="esc-body"><div class="esc-title">Level 2 — Supervisor (Tarek S.) — ACTIVE</div><div class="esc-desc">SMS + call sent. Awaiting acknowledgement.</div><div class="esc-time" id="esc-l2t">Auto-escalates in <strong style="color:var(--amber)">7:42</strong></div></div></div>
+          <div class="esc-node" id="esc-l3-main" style="opacity:.35"><div class="esc-c e-wait">3</div><div class="esc-body"><div class="esc-title">Level 3 — Manager (Nada K.)</div><div class="esc-desc">Email + SMS + dashboard flag</div><div class="esc-time">Triggers if supervisor unresponsive 15m</div></div></div>
+          <div class="esc-node" style="padding-bottom:0;opacity:.2" id="esc-l4-main"><div class="esc-c e-wait">4</div><div class="esc-body"><div class="esc-title">Level 4 — Executive (Youssef A.)</div><div class="esc-desc">Full incident report + regulatory flag</div><div class="esc-time">Triggers if manager unresponsive 30m</div></div></div>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)">
+            <div style="font-size:11px;font-weight:700;color:var(--t2);margin-bottom:6px">Resolution Log</div>
+            <div id="esc-log-main" style="font-size:10px;color:var(--t3);line-height:2">
+              <div>15:13 — Alert auto-generated by sensor WIF-3</div>
+              <div>15:13 — Push notification → Ahmed M.</div>
+              <div>15:23 — No response → Level 2 triggered</div>
+              <div>15:23 — SMS + call → Tarek S.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ANALYTICS ── -->
+    <div class="page" id="p-analytics">
+      <div class="ph"><div><div class="pt">Analytics &amp; Intelligence</div><div class="ps">Trends · Predictive flags · Benchmarking</div></div><button class="btn" onclick="navTo(&#39;export&#39;)">Export Report</button></div>
+      <div class="g4">
+        <div class="metric"><div class="mlb">Monthly Compliance</div><div class="mv" style="color:var(--accent)">94.2%</div><div class="msb" style="color:var(--green)">▲ 6.1% vs last month</div></div>
+        <div class="metric"><div class="mlb">Avg. Check Time</div><div class="mv">4.2m</div><div class="msb" style="color:var(--green)">▼ 0.8m faster</div></div>
+        <div class="metric"><div class="mlb">Failed Items</div><div class="mv" style="color:var(--amber)">38</div><div class="msb" style="color:var(--green)">▼ 22% vs last month</div></div>
+        <div class="metric"><div class="mlb">AI Predictive Flags</div><div class="mv" style="color:var(--purple)">7</div><div class="msb">Risks identified</div></div>
+      </div>
+      <div class="g2">
+        <div class="card"><div class="sh"><div class="st">Compliance by Industry</div></div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>🍽 Food &amp; Kitchens</span><span style="color:var(--green);font-weight:700">96%</span></div><div class="prog"><div class="pf gg" style="width:96%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>✈️ Airports</span><span style="color:var(--green);font-weight:700">91%</span></div><div class="prog"><div class="pf gg" style="width:91%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>🏢 Facilities</span><span style="color:var(--amber);font-weight:700">74%</span></div><div class="prog"><div class="pf ga" style="width:74%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>🛒 Retail</span><span style="color:var(--red);font-weight:700">61%</span></div><div class="prog"><div class="pf gr" style="width:61%"></div></div></div>
+          </div>
+        </div>
+        <div class="card"><div class="sh"><div class="st">AI Predictive Flags</div></div>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div style="background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.2);border-radius:8px;padding:9px"><div style="font-size:11px;font-weight:700;color:var(--purple);margin-bottom:2px">AI · Retail Maadi — Systemic Risk</div><div style="font-size:11px;color:var(--t2)">3-day pattern of missed checks. Regulatory failure likely.</div><div style="font-size:9px;color:var(--t3);margin-top:3px">Confidence: 87%</div></div>
+            <div style="background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:8px;padding:9px"><div style="font-size:11px;font-weight:700;color:var(--amber);margin-bottom:2px">AI · Fridge #3 — Maintenance Due</div><div style="font-size:11px;color:var(--t2)">Temp variance trending up 5 days. Compressor failure risk 72h.</div><div style="font-size:9px;color:var(--t3);margin-top:3px">Confidence: 74%</div></div>
+            <div style="background:rgba(0,151,255,.08);border:1px solid rgba(0,151,255,.2);border-radius:8px;padding:9px"><div style="font-size:11px;font-weight:700;color:var(--a2);margin-bottom:2px">AI · Terminal 2 — Friday Understaffing</div><div style="font-size:11px;color:var(--t2)">Friday PM washroom checks historically understaffed.</div><div style="font-size:9px;color:var(--t3);margin-top:3px">Confidence: 91%</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card"><div class="sh"><div class="st">Top Recurring Failures</div></div><table class="tbl"><thead><tr><th>Issue</th><th>Category</th><th>Occurrences (30d)</th><th>Sites</th><th>Trend</th></tr></thead><tbody>
+        <tr><td style="color:var(--t)">Temperature log not completed on time</td><td>HACCP</td><td>18</td><td>3</td><td style="color:var(--red)">↑ Worsening</td></tr>
+        <tr><td style="color:var(--t)">PPE check missed during opening</td><td>Safety</td><td>12</td><td>4</td><td style="color:var(--amber)">→ Stable</td></tr>
+        <tr><td style="color:var(--t)">Washroom restock overdue (&gt;2h)</td><td>Facilities</td><td>9</td><td>2</td><td style="color:var(--green)">↓ Improving</td></tr>
+        <tr><td style="color:var(--t)">Supervisor sign-off missing</td><td>Compliance</td><td>7</td><td>3</td><td style="color:var(--amber)">→ Stable</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <!-- ── AUDIT ── -->
+    <div class="page" id="p-audit">
+      <div class="ph"><div><div class="pt">Audit Trail</div><div class="ps">Immutable records · SHA-256 signed · Export-ready</div></div><button class="btn" onclick="navTo(&#39;export&#39;)">⬇ Export Package</button></div>
+      <div class="g4">
+        <div class="metric"><div class="mlb">Records</div><div class="mv">1,284</div><div class="msb" style="color:var(--green)">100% timestamped</div></div>
+        <div class="metric"><div class="mlb">Compliance</div><div class="mv" style="color:var(--accent)">94.2%</div></div>
+        <div class="metric"><div class="mlb">Failed Items</div><div class="mv" style="color:var(--amber)">38</div></div>
+        <div class="metric"><div class="mlb">Digital Sigs</div><div class="mv" style="color:var(--green)">247</div></div>
+      </div>
+      <div class="card">
+        <div class="sh"><div class="st">Evidence Log</div></div>
+        <table class="tbl"><thead><tr><th>Timestamp</th><th>Action</th><th>User</th><th>Site</th><th>Evidence</th><th>Status</th></tr></thead><tbody>
+          <tr><td>15:13:42</td><td>Fridge #3 temp breach alert</td><td>System</td><td>Central Kitchen</td><td style="font-family:monospace;font-size:10px">SHA:a3f9c8e2…</td><td><span class="status sr"><span class="sdot"></span>Critical</span></td></tr>
+          <tr><td>09:22:11</td><td>Washroom B5 round completed</td><td>Mohamed K.</td><td>Terminal 2</td><td>Photo + GPS</td><td><span class="status sg"><span class="sdot"></span>Passed</span></td></tr>
+          <tr><td>08:00:05</td><td>Store opening — 4 items failed</td><td>Dina R.</td><td>Retail Maadi</td><td>4 failures</td><td><span class="status sr"><span class="sdot"></span>Failed</span></td></tr>
+          <tr><td>07:30:18</td><td>HACCP temp anomaly</td><td>Sara F.</td><td>Central Kitchen</td><td>Override noted</td><td><span class="status sa"><span class="sdot"></span>Review</span></td></tr>
+          <tr><td>06:14:02</td><td>Kitchen opening — all checks</td><td>Ahmed M.</td><td>Central Kitchen</td><td>Sensor + manual</td><td><span class="status sg"><span class="sdot"></span>Passed</span></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+
+    <!-- ── AI ASSISTANT ── -->
+    <div class="page" id="p-ai">
+      <div class="ph"><div><div class="pt">AI Operations Assistant</div><div class="ps">Powered by Claude · Real-time · Bilingual</div></div><span class="status sg" style="font-size:10px"><span class="sdot"></span>Connected</span></div>
+      <div class="chat-shell">
+        <div class="chat-hdr">
+          <div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--a2));display:flex;align-items:center;justify-content:center;font-size:14px">🤖</div>
+          <div><div style="font-size:12px;font-weight:700;color:#fff">CHECK AI Assistant</div><div style="font-size:9px;color:var(--green)">● Connected · Powered by Claude</div></div>
+          <div style="margin-left:auto;font-size:10px;color:var(--t3)" id="tok-count">0 tokens</div>
+        </div>
+        <div class="chat-msgs" id="ai-msgs">
+          <div class="m-sys">System context: 5 sites · 6 sensors · 12 alerts · HACCP mode</div>
+          <div class="msg m-ai">Hello! I'm your Ready or Not AI assistant, powered by Claude. I have full visibility into your platform — sites, sensors, alerts, and compliance scores. Ask me anything about your operations. I support both English and Arabic. كيف أستطيع مساعدتك؟</div>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;padding:8px 10px;border-top:1px solid var(--bd);background:var(--navy2)">
+          <span class="pill" onclick="aiQ(this)">What's my biggest risk today?</span>
+          <span class="pill" onclick="aiQ(this)">How to respond to a fridge breach?</span>
+          <span class="pill" onclick="aiQ(this)">Corrective action for Retail Maadi?</span>
+          <span class="pill" onclick="aiQ(this)">ما هي معايير HACCP؟</span>
+        </div>
+        <div class="chat-input-area">
+          <textarea class="chat-inp" id="ai-inp" placeholder="Ask about compliance, alerts, checklists..." rows="1" onkeydown="if(event.key===&#39;Enter&#39;&amp;&amp;!event.shiftKey){event.preventDefault();sendAI()}" oninput="this.style.height=&#39;auto&#39;;this.style.height=Math.min(this.scrollHeight,90)+&#39;px&#39;"></textarea>
+          <button class="chat-send" id="ai-btn" onclick="sendAI()">↗</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ONBOARDING ── -->
+    <div class="page" id="p-onboarding">
+      <div class="ph"><div><div class="pt">New Site Onboarding</div><div class="ps">Set up a new facility in under 5 minutes</div></div><span class="status sb2"><span class="sdot"></span>Step <span id="ob-step-num">1</span> / 5</span></div>
+      <div class="ob-step-row" id="ob-stepper">
+        <div class="ob-step-item"><div class="ob-circle oc-active" id="obc0" onclick="obGo(0)">1</div><div style="font-size:10px;color:var(--t3);margin-top:4px">Site Type</div></div>
+        <div class="ob-line" id="obl0" style="background:var(--bd)"></div>
+        <div class="ob-step-item"><div class="ob-circle oc-pend" id="obc1" onclick="obGo(1)">2</div><div style="font-size:10px;color:var(--t3);margin-top:4px">Details</div></div>
+        <div class="ob-line" id="obl1" style="background:var(--bd)"></div>
+        <div class="ob-step-item"><div class="ob-circle oc-pend" id="obc2" onclick="obGo(2)">3</div><div style="font-size:10px;color:var(--t3);margin-top:4px">Devices</div></div>
+        <div class="ob-line" id="obl2" style="background:var(--bd)"></div>
+        <div class="ob-step-item"><div class="ob-circle oc-pend" id="obc3" onclick="obGo(3)">4</div><div style="font-size:10px;color:var(--t3);margin-top:4px">Staff</div></div>
+        <div class="ob-line" id="obl3" style="background:var(--bd)"></div>
+        <div class="ob-step-item"><div class="ob-circle oc-pend" id="obc4" onclick="obGo(4)">5</div><div style="font-size:10px;color:var(--t3);margin-top:4px">Launch</div></div>
+      </div>
+      <div class="ob-panel active card" id="obp0">
+        <div style="font-size:13px;font-weight:600;color:var(--t);margin-bottom:12px">Select site industry</div>
+        <div class="site-type-grid" id="stg">
+          <div class="stc sel" data-t="food" onclick="selST(this)"><div style="font-size:22px;margin-bottom:5px">🍽</div><div style="font-size:11px;font-weight:600;color:var(--t)">Food &amp; Kitchen</div><div style="font-size:10px;color:var(--t3)">HACCP · Hygiene · Temp</div></div>
+          <div class="stc" data-t="airport" onclick="selST(this)"><div style="font-size:22px;margin-bottom:5px">✈️</div><div style="font-size:11px;font-weight:600;color:var(--t)">Airport</div><div style="font-size:10px;color:var(--t3)">Gates · Washrooms</div></div>
+          <div class="stc" data-t="facilities" onclick="selST(this)"><div style="font-size:22px;margin-bottom:5px">🏢</div><div style="font-size:11px;font-weight:600;color:var(--t)">Facilities</div><div style="font-size:10px;color:var(--t3)">Offices · HVAC</div></div>
+          <div class="stc" data-t="retail" onclick="selST(this)"><div style="font-size:22px;margin-bottom:5px">🛒</div><div style="font-size:11px;font-weight:600;color:var(--t)">Retail</div><div style="font-size:10px;color:var(--t3)">Store · Stock</div></div>
+        </div>
+        <div style="background:rgba(0,201,167,.08);border:1px solid rgba(0,201,167,.2);border-radius:7px;padding:9px 11px;font-size:11px;color:var(--t2)" id="ob-tip">✨ Food &amp; Kitchen — HACCP checklists and temperature sensor templates will be auto-applied.</div>
+        <div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="btn" onclick="obNext()">Continue →</button></div>
+      </div>
+      <div class="ob-panel card" id="obp1">
+        <div class="g2">
+          <div class="fl-g"><label class="fl-l">Site Name</label><input class="fi2" placeholder="e.g. Alexandria Branch Kitchen"></div>
+          <div class="fl-g"><label class="fl-l">City</label><input class="fi2" placeholder="e.g. Alexandria, Egypt"></div>
+          <div class="fl-g"><label class="fl-l">Site Manager</label><input class="fi2" placeholder="Full name"></div>
+          <div class="fl-g"><label class="fl-l">Manager Email</label><input class="fi2" placeholder="manager@company.com"></div>
+          <div class="fl-g"><label class="fl-l">Operating Hours</label><select class="fi2"><option>06:00 – 22:00</option><option>00:00 – 24:00 (24/7)</option></select></div>
+          <div class="fl-g"><label class="fl-l">Compliance Standard</label><select class="fi2"><option>HACCP (Egypt MoH)</option><option>ISO 22000</option><option>Internal</option></select></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:8px"><button class="btng" onclick="obPrev()">← Back</button><button class="btn" onclick="obNext()">Continue →</button></div>
+      </div>
+      <div class="ob-panel card" id="obp2">
+        <div style="font-size:12px;font-weight:600;color:var(--t);margin-bottom:12px">Smart Devices &amp; Sensors — toggle to include</div>
+        <div class="device-row"><div style="font-size:18px;flex-shrink:0">🌡</div><div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--t)">Temperature Sensors</div><div style="font-size:10px;color:var(--t2)">Continuous monitoring · SMS + app alerts</div></div><div class="dt-track on" onclick="this.classList.toggle(&#39;on&#39;)"></div></div>
+        <div class="device-row"><div style="font-size:18px;flex-shrink:0">📷</div><div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--t)">QR Check-in Points</div><div style="font-size:10px;color:var(--t2)">Location-verified task completion</div></div><div class="dt-track on" onclick="this.classList.toggle(&#39;on&#39;)"></div></div>
+        <div class="device-row"><div style="font-size:18px;flex-shrink:0">🧴</div><div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--t)">Soap Level Sensors</div><div style="font-size:10px;color:var(--t2)">Auto-alerts when empty</div></div><div class="dt-track" onclick="this.classList.toggle(&#39;on&#39;)"></div></div>
+        <div class="device-row"><div style="font-size:18px;flex-shrink:0">📱</div><div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--t)">Staff Mobile App</div><div style="font-size:10px;color:var(--t2)">iOS + Android · Offline-capable · Bilingual</div></div><div class="dt-track on" onclick="this.classList.toggle(&#39;on&#39;)"></div></div>
+        <div style="display:flex;justify-content:space-between;margin-top:12px"><button class="btng" onclick="obPrev()">← Back</button><button class="btn" onclick="obNext()">Continue →</button></div>
+      </div>
+      <div class="ob-panel card" id="obp3">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><div style="font-size:12px;font-weight:600;color:var(--t)">Staff Members</div><button class="btng" onclick="addStaff()">+ Invite</button></div>
+        <div id="staff-list">
+          <div class="staff-row"><div class="s-av" style="background:rgba(0,201,167,.15);color:var(--accent)">AM</div><div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--t)">Ahmed M.</div><div style="font-size:10px;color:var(--t2)">Frontline · Kitchen</div></div><select class="fi2" style="width:110px;padding:4px 7px;font-size:11px"><option>Frontline</option><option>Supervisor</option><option>Manager</option></select></div>
+          <div class="staff-row"><div class="s-av" style="background:rgba(0,151,255,.15);color:var(--a2)">TS</div><div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--t)">Tarek S.</div><div style="font-size:10px;color:var(--t2)">Supervisor</div></div><select class="fi2" style="width:110px;padding:4px 7px;font-size:11px"><option>Frontline</option><option selected="">Supervisor</option><option>Manager</option></select></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:12px"><button class="btng" onclick="obPrev()">← Back</button><button class="btn" onclick="obNext()">Continue →</button></div>
+      </div>
+      <div class="ob-panel card" id="obp4" style="text-align:center;padding:32px">
+        <div style="font-size:48px;margin-bottom:12px" id="ob-launch-icon">🚀</div>
+        <div style="font-size:18px;font-weight:700;color:#fff;margin-bottom:8px" id="ob-launch-title">Ready to Launch!</div>
+        <div style="font-size:13px;color:var(--t2);max-width:380px;margin:0 auto 20px;line-height:1.6">Site configured. On launch: checklists activated, sensors connected, staff invites sent, monitoring live.</div>
+        <div class="g3" style="text-align:left;margin-bottom:20px">
+          <div class="card" style="text-align:center"><div style="font-size:18px;margin-bottom:4px">✅</div><div style="font-size:11px;font-weight:600;color:var(--t)">8 Checklists</div><div style="font-size:10px;color:var(--t2)">HACCP templates</div></div>
+          <div class="card" style="text-align:center"><div style="font-size:18px;margin-bottom:4px">📡</div><div style="font-size:11px;font-weight:600;color:var(--t)">3 Sensors</div><div style="font-size:10px;color:var(--t2)">Ready to pair</div></div>
+          <div class="card" style="text-align:center"><div style="font-size:18px;margin-bottom:4px">👥</div><div style="font-size:11px;font-weight:600;color:var(--t)">2 Staff</div><div style="font-size:10px;color:var(--t2)">Invites queued</div></div>
+        </div>
+        <div id="ob-launch-prog" style="display:none;margin-bottom:14px"><div style="height:3px;background:linear-gradient(90deg,var(--accent),var(--a2));border-radius:2px;animation:lbar 1.2s infinite alternate"></div><div style="font-size:11px;color:var(--t2);margin-top:6px" id="ob-launch-status">Initialising...</div></div>
+        <button class="btn" id="ob-launch-btn" style="font-size:14px;padding:10px 24px;justify-content:center;margin:0 auto" onclick="launchSite()">🚀 Launch Site</button>
+      </div>
+    </div>
+
+    <!-- ── AUDIT EXPORT ── -->
+    <div class="page" id="p-export">
+      <div class="ph"><div><div class="pt">Audit Export</div><div class="ps">Regulator-ready PDF · Tamper-evident · One-click</div></div></div>
+      <div class="g2">
+        <div class="card">
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:12px">Export Configuration</div>
+          <div class="fl-g"><label class="fl-l">Report Type</label><select class="fi2" id="pdf-type" onchange="updatePDF()"><option value="compliance">Monthly Compliance Report</option><option value="incident">Incident Investigation</option><option value="haccp">HACCP Audit Package</option><option value="exec">Executive Summary</option></select></div>
+          <div class="fl-g"><label class="fl-l">Date Range</label><select class="fi2"><option>Today</option><option selected="">Last 30 days</option><option>Last 90 days</option></select></div>
+          <div class="fl-g"><label class="fl-l">Sites</label><select class="fi2"><option>All Sites</option><option>Central Kitchen only</option><option>Terminal 2 only</option></select></div>
+          <div class="fl-g"><label class="fl-l">Include</label>
+            <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--t2)">
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" checked="" style="accent-color:var(--accent)"> KPI Summary</label>
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" checked="" style="accent-color:var(--accent)"> Checklist Records</label>
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" checked="" style="accent-color:var(--accent)"> Incident Log</label>
+              <label style="display:flex;align-items:center;gap=6px;cursor:pointer"><input type="checkbox" checked="" style="accent-color:var(--accent)"> Signatures &amp; Timestamps</label>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;margin-top:12px">
+            <button class="btn" style="width:100%;justify-content:center" onclick="exportPDF()">⬇ Generate &amp; Download PDF</button>
+            <button class="btng" style="width:100%;justify-content:center">📧 Email to Regulator</button>
+          </div>
+          <div style="margin-top:12px" id="export-steps">
+            <div style="display:flex;align-items:center;gap:7px;font-size:11px;color:var(--t2);margin-bottom:4px"><div style="width:16px;height:16px;border-radius:50%;background:rgba(34,197,94,.15);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:9px">✓</div>Data validated</div>
+            <div style="display:flex;align-items:center;gap:7px;font-size:11px;color:var(--t2);margin-bottom:4px"><div style="width:16px;height:16px;border-radius:50%;background:rgba(34,197,94,.15);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:9px">✓</div>Records fetched</div>
+            <div style="display:flex;align-items:center;gap:7px;font-size:11px;color:var(--t2);opacity:.4" id="exp-s3"><div style="width:16px;height:16px;border-radius:50%;background:var(--c);border:1px solid var(--bd2)"></div>PDF rendering</div>
+            <div style="display:flex;align-items:center;gap:7px;font-size:11px;color:var(--t2);opacity:.4" id="exp-s4"><div style="width:16px;height:16px;border-radius:50%;background:var(--c);border:1px solid var(--bd2)"></div>Digital signature</div>
+            <div style="display:flex;align-items:center;gap:7px;font-size:11px;color:var(--t2);opacity:.4" id="exp-s5"><div style="width:16px;height:16px;border-radius:50%;background:var(--c);border:1px solid var(--bd2)"></div>Ready to download</div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--t2);margin-bottom:7px;text-transform:uppercase;letter-spacing:.5px">Live Preview</div>
+          <div class="pdf-preview">
+            <div class="pdf-bar"></div>
+            <div class="pdf-lbl">CHECK® READY OR NOT — ENTERPRISE READINESS PLATFORM</div>
+            <div class="pdf-div"></div>
+            <div style="font-size:14px;font-weight:700;color:#0B1E3D;margin-bottom:3px" id="pdf-title-prev">Monthly Compliance Report</div>
+            <div style="font-size:9px;color:#6b7280;margin-bottom:12px">Period: 7 April – 7 May 2026 · All Sites · Generated: 7 May 2026</div>
+            <div class="pdf-h">Key Performance Indicators</div>
+            <div class="pdf-kpi-row">
+              <div class="pdf-kpi"><div class="pdf-kv" style="color:#16a34a">94.2%</div><div class="pdf-kl">Compliance</div></div>
+              <div class="pdf-kpi"><div class="pdf-kv">1,284</div><div class="pdf-kl">Checks</div></div>
+              <div class="pdf-kpi"><div class="pdf-kv" style="color:#dc2626">38</div><div class="pdf-kl">Failed</div></div>
+              <div class="pdf-kpi"><div class="pdf-kv" style="color:#d97706">12</div><div class="pdf-kl">Alerts</div></div>
+            </div>
+            <div class="pdf-h">Site Compliance</div>
+            <table class="pdf-tbl"><thead><tr><th>Site</th><th>Checks</th><th>Pass</th><th>Score</th></tr></thead><tbody>
+              <tr><td>Central Kitchen</td><td>412</td><td>397</td><td class="pdf-pass">96%</td></tr>
+              <tr><td>Terminal 2</td><td>380</td><td>346</td><td class="pdf-pass">91%</td></tr>
+              <tr><td>HQ Facilities</td><td>210</td><td>155</td><td class="pdf-warn">74%</td></tr>
+              <tr><td>Retail Maadi</td><td>282</td><td>172</td><td class="pdf-fail">61%</td></tr>
+            </tbody></table>
+            <div class="pdf-sig">
+              <div class="pdf-sig-box">Operations Manager<br><br>Signature: ___________<br>Date: ___/___/_____</div>
+              <div class="pdf-sig-box">Food Safety Officer<br><br>Signature: ___________<br>Date: ___/___/_____</div>
+              <div class="pdf-sig-box">Verified<br><br><span style="font-family:monospace;font-size:7px">SHA:a3f9c8e2d1b5…</span></div>
+            </div>
+            <div class="pdf-footer">Generated by CHECK® Ready or Not v1.0 · Tamper-evident · Audit-ready · Confidential</div>
+            <div class="pdf-wm">CHECK® READY OR NOT</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ROI ── -->
+    <div class="page" id="p-roi">
+      <div class="ph"><div><div class="pt">ROI Calculator</div><div class="ps">Quantify the business case · Per-site savings estimator</div></div></div>
+      <div class="g2">
+        <div class="card">
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:12px">Your operation</div>
+          <div class="sl-row"><span class="sl-lbl">Number of sites</span><input type="range" min="1" max="50" value="5" id="sl-s" oninput="calcROI()"><span class="sl-val" id="v-s">5</span></div>
+          <div class="sl-row"><span class="sl-lbl">Paper admin hrs/week</span><input type="range" min="1" max="40" value="8" id="sl-a" oninput="calcROI()"><span class="sl-val" id="v-a">8h</span></div>
+          <div class="sl-row"><span class="sl-lbl">Hourly staff cost ($)</span><input type="range" min="5" max="50" value="12" id="sl-c" oninput="calcROI()"><span class="sl-val" id="v-c">$12</span></div>
+          <div class="sl-row"><span class="sl-lbl">Incidents per month</span><input type="range" min="1" max="50" value="15" id="sl-i" oninput="calcROI()"><span class="sl-val" id="v-i">15</span></div>
+          <div class="sl-row"><span class="sl-lbl">Avg. incident cost ($)</span><input type="range" min="50" max="5000" value="500" id="sl-ic" oninput="calcROI()"><span class="sl-val" id="v-ic">$500</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="background:linear-gradient(135deg,rgba(0,201,167,.12),rgba(0,151,255,.08));border:1px solid rgba(0,201,167,.3);border-radius:11px;padding:18px;text-align:center">
+            <div style="font-size:11px;color:var(--t2);margin-bottom:4px">Annual ROI</div>
+            <div style="font-size:40px;font-weight:900;color:var(--accent)" id="roi-v">$74,880</div>
+            <div style="font-size:11px;color:var(--t2);margin-top:3px">Net savings after platform cost</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px">
+              <div class="card" style="text-align:center;padding:8px"><div style="font-size:14px;font-weight:700;color:#fff" id="roi-ad">$24,960</div><div style="font-size:9px;color:var(--t2)">Admin saved</div></div>
+              <div class="card" style="text-align:center;padding:8px"><div style="font-size:14px;font-weight:700;color:#fff" id="roi-in">$27,000</div><div style="font-size:9px;color:var(--t2)">Incident savings</div></div>
+              <div class="card" style="text-align:center;padding:8px"><div style="font-size:14px;font-weight:700;color:#fff" id="roi-au">$22,500</div><div style="font-size:9px;color:var(--t2)">Audit prep</div></div>
+            </div>
+          </div>
+          <div style="background:rgba(0,201,167,.07);border:1px solid rgba(0,201,167,.22);border-radius:10px;padding:13px;text-align:center">
+            <div style="font-size:11px;font-weight:700;color:var(--accent);margin-bottom:3px">Payback Period</div>
+            <div style="font-size:26px;font-weight:900;color:#fff" id="roi-pb">2.1 months</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SETTINGS ── -->
+    <div class="page" id="p-settings">
+      <div class="ph"><div><div class="pt">Settings</div><div class="ps">Users · Notifications · Integrations</div></div></div>
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab(this,&#39;st-users&#39;)">Users &amp; Roles</button>
+        <button class="tab" onclick="switchTab(this,&#39;st-notif&#39;)">Notifications</button>
+        <button class="tab" onclick="switchTab(this,&#39;st-int&#39;)">Integrations</button>
+      </div>
+      <div class="tp active" id="st-users">
+        <div class="card"><div class="sh"><div class="st">Team Members</div><button class="btn" style="font-size:11px;padding:5px 10px">Invite</button></div>
+          <table class="tbl"><thead><tr><th>Name</th><th>Role</th><th>Sites</th><th>Last Active</th><th>Status</th></tr></thead><tbody>
+            <tr><td style="color:var(--t)">Youssef Al-Rashid</td><td><span class="role-badge rb-exec">Executive</span></td><td>All</td><td>Now</td><td><span class="status sg"><span class="sdot"></span>Active</span></td></tr>
+            <tr><td style="color:var(--t)">Nada Karim</td><td><span class="role-badge rb-mgr">Manager</span></td><td>Cairo</td><td>2h ago</td><td><span class="status sg"><span class="sdot"></span>Active</span></td></tr>
+            <tr><td style="color:var(--t)">Tarek Saleh</td><td><span class="role-badge rb-sup">Supervisor</span></td><td>Terminal 2</td><td>14m ago</td><td><span class="status sg"><span class="sdot"></span>Active</span></td></tr>
+            <tr><td style="color:var(--t)">Ahmed M.</td><td><span class="role-badge rb-fl">Frontline</span></td><td>Kitchen</td><td>6m ago</td><td><span class="status sg"><span class="sdot"></span>On Duty</span></td></tr>
+          </tbody></table>
+        </div>
+      </div>
+      <div class="tp" id="st-notif">
+        <div class="card" style="max-width:480px">
+          <div class="fl-g"><label class="fl-l">Alert escalation delay</label><select class="fi2"><option>Immediate</option><option selected="">5 minutes</option><option>15 minutes</option></select></div>
+          <div class="fl-g"><label class="fl-l">Critical alert channels</label><select class="fi2"><option selected="">SMS + In-App</option><option>SMS + Email + In-App</option></select></div>
+          <div class="fl-g"><label class="fl-l">Daily compliance digest</label><select class="fi2"><option selected="">07:00 AM</option><option>08:00 AM</option><option>Disabled</option></select></div>
+          <button class="btn" style="margin-top:4px">Save Preferences</button>
+        </div>
+      </div>
+      <div class="tp" id="st-int">
+        <div class="g3">
+          <div class="card"><div style="font-size:20px;margin-bottom:6px">📋</div><div style="font-weight:600;margin-bottom:3px">Slack</div><div style="font-size:11px;color:var(--t2);margin-bottom:8px">Push critical alerts to ops channel</div><button class="btng">Connect</button></div>
+          <div class="card"><div style="font-size:20px;margin-bottom:6px">📊</div><div style="font-weight:600;margin-bottom:3px">Power BI</div><div style="font-size:11px;color:var(--t2);margin-bottom:8px">Export readiness data to BI dashboard</div><button class="btng">Connect</button></div>
+          <div class="card" style="border-color:rgba(34,197,94,.3);background:rgba(34,197,94,.04)"><div style="font-size:20px;margin-bottom:6px">🔗</div><div style="font-weight:600;margin-bottom:3px">REST API</div><div style="font-size:11px;color:var(--t2);margin-bottom:8px">Full API for custom integrations</div><span class="status sg"><span class="sdot"></span>Connected</span></div>
+          <div class="card"><div style="font-size:20px;margin-bottom:6px">🏛</div><div style="font-weight:600;margin-bottom:3px">Regulator Export</div><div style="font-size:11px;color:var(--t2);margin-bottom:8px">HACCP / ISO one-click audit packages</div><button class="btng">Configure</button></div>
+          <div class="card" style="border-color:rgba(34,197,94,.3);background:rgba(34,197,94,.04)"><div style="font-size:20px;margin-bottom:6px">📡</div><div style="font-weight:600;margin-bottom:3px">IoT Sensors</div><div style="font-size:11px;color:var(--t2);margin-bottom:8px">Temperature, AQI, dispenser sensors</div><span class="status sg"><span class="sdot"></span>6 active</span></div>
+          <div class="card"><div style="font-size:20px;margin-bottom:6px">🔐</div><div style="font-weight:600;margin-bottom:3px">SSO / SAML 2.0</div><div style="font-size:11px;color:var(--t2);margin-bottom:8px">Active Directory / Azure AD</div><button class="btng">Configure</button></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /s-app -->
+
+<style>@keyframes lbar{from{width:20%;opacity:.6}to{width:100%;opacity:1}}</style>
+
+<script>
+/* ══ LOGIN ══ */
+let currentRole='exec';
+function selectRole(el){document.querySelectorAll('.role-card').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');currentRole=el.dataset.role;}
+function doLogin(){
+  document.getElementById('s-login').classList.remove('active');
+  document.getElementById('s-app').classList.add('active');
+  applyRole(currentRole);
+  initSensors();initEscCountdown();calcROI();buildHeatmap();
+}
+function logout(){document.getElementById('s-app').classList.remove('active');document.getElementById('s-login').classList.add('active');}
+
+/* ══ ROLE ══ */
+const roleMap={exec:{label:'Executive',badge:'rb-exec',avatar:'JA',avatarBg:'var(--purple)'},mgr:{label:'Manager',badge:'rb-mgr',avatar:'NK',avatarBg:'var(--a2)'},sup:{label:'Supervisor',badge:'rb-sup',avatar:'TS',avatarBg:'var(--accent)'},fl:{label:'Frontline',badge:'rb-fl',avatar:'AM',avatarBg:'var(--green)'}};
+function applyRole(role){
+  const r=roleMap[role];
+  const badge=document.getElementById('role-badge');
+  badge.textContent=r.label;badge.className='role-badge '+r.badge;
+  const av=document.getElementById('user-avatar');
+  av.textContent=r.avatar;av.style.background=r.avatarBg;
+  // Hide certain nav items for frontline
+  const mgr=['nav-analytics','nav-export','nav-roi','nav-onboarding'];
+  if(role==='fl'){mgr.forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});}
+  else{mgr.forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='';});}
+  navTo('dashboard');
+}
+
+/* ══ NAVIGATION ══ */
+function navTo(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));
+  const pg=document.getElementById('p-'+page);
+  const nav=document.getElementById('nav-'+page);
+  if(pg)pg.classList.add('active');
+  if(nav)nav.classList.add('active');
+  document.getElementById('main-content').scrollTop=0;
+}
+function switchIndustry(v){const map={food:'Food & Kitchens',airport:'Airports & Transport',facilities:'Facilities',retail:'Retail & Stores'};document.getElementById('dash-sub').textContent='Enterprise-wide · '+map[v]+' · Real-time';}
+function switchTab(btn,pane){const tabs=btn.closest('.tabs').querySelectorAll('.tab');const panes=btn.closest('.page').querySelectorAll('.tp');tabs.forEach(t=>t.classList.remove('active'));panes.forEach(p=>p.classList.remove('active'));btn.classList.add('active');document.getElementById(pane).classList.add('active');}
+
+/* ══ CHECKLIST ══ */
+let clDone=5,clTotal=8;
+function clMark(e,result,idx){
+  e.stopPropagation();
+  const row=document.getElementById('cli'+idx);
+  const ck=row.querySelector('.cl-ck');
+  const txt=row.querySelector('.cl-txt');
+  if(ck.classList.contains('done')||ck.classList.contains('fail'))return;
+  if(result==='p'){ck.classList.add('done');ck.textContent='✓';txt.classList.add('done');}
+  else{ck.classList.add('fail');ck.textContent='✗';}
+  row.querySelector('.cl-actions').remove();
+  clDone++;const pct=Math.round((clDone/clTotal)*100);
+  document.getElementById('cl-prog').textContent=clDone+'/'+clTotal;
+  document.getElementById('cl-pbar').style.width=pct+'%';
+  document.getElementById('cl-pbar').className='pf '+(pct>80?'gg':pct>60?'ga':'gr');
+}
+
+/* ══ ALERTS ══ */
+function resolveAlert(btn){
+  const card=btn.closest('.alert-card,.ac-r,.ac-a,.ac-b');
+  if(!card)return;
+  card.style.opacity='.45';btn.textContent='✓ Resolved';btn.disabled=true;
+}
+
+/* ══ SENSORS ══ */
+const sensors=[
+  {id:'WIF-3',icon:'🌡',name:'Temperature',loc:'Walk-in Fridge #3',val:9.2,unit:'°C',alert:true,color:'var(--red)'},
+  {id:'WIF-1',icon:'❄️',name:'Temperature',loc:'Walk-in Fridge #1',val:2.8,unit:'°C',alert:false,color:'var(--accent)'},
+  {id:'FRZ-1',icon:'🧊',name:'Temperature',loc:'Freezer #1',val:-18.2,unit:'°C',alert:false,color:'var(--a2)'},
+  {id:'SOAP-B7',icon:'🧴',name:'Soap Level',loc:'Gate B7 Washroom',val:0,unit:'%',alert:true,color:'var(--red)'},
+  {id:'AIR-T2',icon:'💨',name:'Air Quality',loc:'Terminal 2',val:22,unit:'AQI',alert:false,color:'var(--green)'},
+  {id:'FRZ-2',icon:'🌡',name:'Temperature',loc:'Cold Storage #2',val:-18.2,unit:'°C',alert:false,color:'var(--a2)'},
+];
+let sVals=sensors.map(s=>s.val);
+function renderSensors(){
+  const grid=document.getElementById('sensor-grid-main');if(!grid)return;
+  grid.innerHTML='';
+  sensors.forEach((s,i)=>{
+    const v=sVals[i];const displayVal=v===null?'Active':Math.abs(v)>=100?Math.round(v):v.toFixed(1);
+    const card=document.createElement('div');card.className='s-card'+(s.alert?' alert':'');
+    card.innerHTML=`<div class="s-pulse ${s.alert?'p-r':'p-g'}"></div><div style="font-size:18px;margin-bottom:4px">${s.icon}</div><div style="font-size:9px;color:var(--t2);font-weight:600;text-transform:uppercase;letter-spacing:.4px">${s.name}</div><div class="s-val" style="color:${s.color}">${displayVal}<span style="font-size:11px;color:var(--t2)"> ${s.unit}</span></div><div style="font-size:10px;color:var(--t3);margin-top:2px">${s.loc}</div><div style="font-size:9px;font-weight:600;padding:2px 6px;border-radius:7px;display:inline-block;margin-top:4px;background:${s.alert?'rgba(239,68,68,.12)':'rgba(34,197,94,.1)'};color:${s.alert?'var(--red)':'var(--green)'}">${s.alert?'⚠ Alert':'● Normal'}</div><div style="font-size:9px;color:var(--t3);margin-top:3px;font-family:monospace">${s.id}</div>`;
+    grid.appendChild(card);
+  });
+}
+const feedEvts=[
+  {sensor:'WIF-3',msg:'9.2°C — critical breach',alert:true},
+  {sensor:'AIR-T2',msg:'AQI 22 — normal',alert:false},
+  {sensor:'WIF-1',msg:'2.8°C — stable',alert:false},
+  {sensor:'SOAP-B7',msg:'Empty — alert triggered',alert:true},
+  {sensor:'FRZ-1',msg:'-18.2°C — normal',alert:false},
+];
+let feedIdx=0;
+function addFeed(){
+  const log=document.getElementById('feed-main');if(!log)return;
+  const ev=feedEvts[feedIdx%feedEvts.length];feedIdx++;
+  const now=new Date();const t=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0')+':'+String(now.getSeconds()).padStart(2,'0');
+  const item=document.createElement('div');item.className='feed-item';
+  item.innerHTML=`<span class="feed-time" style="color:var(--t3);min-width:50px;font-variant-numeric:tabular-nums;font-size:10px">${t}</span><span style="color:var(--t2);font-weight:600;min-width:60px;font-size:10px">${ev.sensor}</span><span style="color:var(--t);flex:1;font-size:10px">${ev.msg}</span><span class="status ${ev.alert?'sr':'sg'}" style="font-size:9px"><span class="sdot"></span>${ev.alert?'Alert':'OK'}</span>`;
+  log.insertBefore(item,log.firstChild);if(log.children.length>20)log.removeChild(log.lastChild);
+  sVals=sVals.map((v,i)=>{if(v===null)return null;const s=sensors[i];let nv=v+(Math.random()-.5)*0.25;if(s.id==='WIF-3')nv=Math.max(8,Math.min(11,nv));else if(s.id==='SOAP-B7')nv=0;return nv;});
+  renderSensors();
+}
+function initSensors(){renderSensors();addFeed();setInterval(addFeed,3000);}
+
+/* ══ ESCALATION ══ */
+let escSecs=462,escResolved=false;
+function initEscCountdown(){
+  setInterval(()=>{
+    if(escResolved)return;
+    if(escSecs>0){escSecs--;const t=String(Math.floor(escSecs/60)).padStart(2,'0')+':'+String(escSecs%60).padStart(2,'0');const el=document.getElementById('esc-cd-main');if(el)el.textContent=t;const el2=document.getElementById('esc-l2t');if(el2)el2.innerHTML='Auto-escalates in <strong style="color:var(--amber)">'+t+'</strong>';}
+  },1000);
+}
+function ackEsc(){
+  const log=document.getElementById('esc-log-main');
+  const n2=document.getElementById('esc-n2-main');
+  if(!log||!n2)return;
+  const now=new Date();const t=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  log.innerHTML+=`<div style="color:var(--accent)">${t} — Supervisor Tarek S. acknowledged ✓</div>`;
+  n2.className='esc-c e-done';n2.textContent='✓';
+  escSecs=1800;
+}
+function escalNow(){
+  const l3=document.getElementById('esc-l3-main');
+  const log=document.getElementById('esc-log-main');
+  if(!l3||!log)return;
+  const now=new Date();const t=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  l3.style.opacity='1';l3.querySelector('.esc-c').className='esc-c e-active';l3.querySelector('.esc-c').textContent='!';
+  log.innerHTML+=`<div style="color:var(--amber)">${t} — Escalated to Manager (Nada K.)</div>`;
+  const l4=document.getElementById('esc-l4-main');if(l4)l4.style.opacity='.45';
+  escSecs=1800;
+}
+
+/* ══ FRONTLINE ══ */
+let flDone=5,flTotal=8;
+function flTap(idx){
+  const task=document.getElementById('flt'+idx);
+  const ck=document.getElementById('flck'+idx);
+  const meta=document.getElementById('flm'+idx);
+  if(task.classList.contains('done'))return;
+  task.classList.add('done');if(ck){ck.classList.add('done');ck.textContent='✓';}
+  const now=new Date();const t=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  if(meta)meta.textContent='✓ Completed '+t;
+  flDone++;const pct=Math.round((flDone/flTotal)*100);
+  document.getElementById('fl-score').textContent=pct+'%';
+  document.getElementById('fl-done-lbl').textContent=flDone+' of '+flTotal+' checks complete';
+  document.getElementById('fl-stat-done').textContent=flDone+' / '+flTotal;
+  document.getElementById('fl-stat-ov').textContent=Math.max(0,flTotal-flDone-1);
+  document.getElementById('fl-stat-pct').textContent=pct+'%';
+  document.getElementById('fl-stat-bar').style.width=pct+'%';
+}
+
+/* ══ TERMINALS ══ */
+function tapNFC(t){
+  if(t==='c'){
+    document.getElementById('tnfc-c').innerHTML='<div style="font-size:16px;color:var(--green);margin-bottom:3px">✓</div><div style="font-size:8px;color:var(--green)">Ahmed M. — Authenticated<br>06:14 AM · Shift started</div>';
+    document.getElementById('tstat-c').textContent='✓ Check-in logged';document.getElementById('tstat-c').style.color='var(--green)';
+  }else if(t==='s'){document.getElementById('tnfc-s').style.display='none';document.getElementById('tcl-s').style.display='block';}
+  else if(t==='r'){document.getElementById('tnfc-r').style.display='none';document.getElementById('tdash-r').style.display='block';}
+}
+
+/* ══ ONBOARDING ══ */
+let obStep=0;
+function obNext(){if(obStep<4){obStep++;updateOb();}}
+function obPrev(){if(obStep>0){obStep--;updateOb();}}
+function obGo(i){if(i<=obStep){obStep=i;updateOb();}}
+function updateOb(){
+  document.querySelectorAll('.ob-panel').forEach((p,i)=>{p.classList.toggle('active',i===obStep);});
+  document.getElementById('ob-step-num').textContent=obStep+1;
+  for(let i=0;i<5;i++){
+    const c=document.getElementById('obc'+i);
+    if(i<obStep){c.className='ob-circle oc-done';c.textContent='✓';}
+    else if(i===obStep){c.className='ob-circle oc-active';c.textContent=i+1;}
+    else{c.className='ob-circle oc-pend';c.textContent=i+1;}
+    if(i<4){const l=document.getElementById('obl'+i);l.style.background=i<obStep?'var(--accent)':'var(--bd)';}
+  }
+}
+function selST(el){
+  document.querySelectorAll('.stc').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');
+  const tips={food:'✨ Food & Kitchen — HACCP checklists and temperature sensor templates auto-applied.',airport:'✨ Airport — Gate safety checks and washroom round templates auto-applied.',facilities:'✨ Facilities — HVAC monitoring and office safety templates auto-applied.',retail:'✨ Retail — Store opening checks and stock audit templates auto-applied.'};
+  document.getElementById('ob-tip').textContent=tips[el.dataset.t]||tips.food;
+}
+let staffCount=2;
+function addStaff(){
+  staffCount++;const list=document.getElementById('staff-list');
+  const colors=['rgba(245,158,11,.15)','rgba(34,197,94,.15)','rgba(249,115,22,.15)'];
+  const tcols=['var(--amber)','var(--green)','var(--coral)'];
+  const row=document.createElement('div');row.className='staff-row';
+  row.innerHTML=`<div class="s-av" style="background:${colors[staffCount%3]};color:${tcols[staffCount%3]}">NW</div><div style="flex:1"><input class="fi2" style="padding:4px 7px;font-size:11px;width:140px" placeholder="Staff name"></div><select class="fi2" style="width:110px;padding:4px 7px;font-size:11px"><option>Frontline</option><option>Supervisor</option><option>Manager</option></select>`;
+  list.appendChild(row);
+}
+function launchSite(){
+  const btn=document.getElementById('ob-launch-btn');
+  btn.disabled=true;btn.innerHTML='<span style="display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;margin-right:6px"></span>Launching...';
+  document.getElementById('ob-launch-prog').style.display='block';
+  const steps=['Initialising site...','Applying HACCP checklists...','Pairing smart devices...','Sending staff invitations...','Activating live monitoring...'];
+  let si=0;const iv=setInterval(()=>{document.getElementById('ob-launch-status').textContent=steps[si]||'';si++;if(si>=steps.length){clearInterval(iv);setTimeout(()=>{document.getElementById('ob-launch-prog').style.display='none';document.getElementById('ob-launch-icon').textContent='🎉';document.getElementById('ob-launch-title').textContent='Site Launched!';btn.innerHTML='✓ View Dashboard';btn.disabled=false;btn.onclick=()=>navTo('dashboard');},400);}},900);
+}
+
+/* ══ EXPORT ══ */
+const pdfTitles={compliance:'Monthly Compliance Report',incident:'Incident Investigation Report',haccp:'HACCP Audit Package',exec:'Executive Summary'};
+function updatePDF(){document.getElementById('pdf-title-prev').textContent=pdfTitles[document.getElementById('pdf-type').value]||'Report';}
+function exportPDF(){
+  const s3=document.getElementById('exp-s3'),s4=document.getElementById('exp-s4'),s5=document.getElementById('exp-s5');
+  s3.style.opacity='1';s3.querySelector('div').innerHTML='<span style="animation:spin .6s linear infinite;display:inline-block;width:10px;height:10px;border:1.5px solid var(--bd2);border-top-color:var(--accent);border-radius:50%"></span>';
+  setTimeout(()=>{s3.querySelector('div').innerHTML='✓';s3.querySelector('div').style.background='rgba(34,197,94,.15)';s3.querySelector('div').style.color='var(--green)';s4.style.opacity='1';s4.querySelector('div').innerHTML='<span style="animation:spin .6s linear infinite;display:inline-block;width:10px;height:10px;border:1.5px solid var(--bd2);border-top-color:var(--accent);border-radius:50%"></span>';},900);
+  setTimeout(()=>{s4.querySelector('div').innerHTML='✓';s4.querySelector('div').style.background='rgba(34,197,94,.15)';s4.querySelector('div').style.color='var(--green)';s5.style.opacity='1';s5.querySelector('div').innerHTML='✓';s5.querySelector('div').style.background='rgba(34,197,94,.15)';s5.querySelector('div').style.color='var(--green)';s5.querySelector('span').textContent='PDF ready — download complete ✓';},1800);
+}
+
+/* ══ HEATMAP ══ */
+function buildHeatmap(){
+  const data=[[95,88,92,91,87,94,96],[89,85,91,90,88,87,91],[70,72,68,74,71,69,74],[55,60,58,61,63,59,61],[88,91,87,89,92,88,90]];
+  // Heatmap on dashboard is not in this version — placeholder
+}
+
+/* ══ ROI ══ */
+function calcROI(){
+  const s=+document.getElementById('sl-s').value,a=+document.getElementById('sl-a').value,c=+document.getElementById('sl-c').value,i=+document.getElementById('sl-i').value,ic=+document.getElementById('sl-ic').value;
+  document.getElementById('v-s').textContent=s;document.getElementById('v-a').textContent=a+'h';document.getElementById('v-c').textContent='$'+c;document.getElementById('v-i').textContent=i;document.getElementById('v-ic').textContent='$'+ic;
+  const adminS=s*a*c*52*0.6,incS=s*i*ic*12*0.3,auditS=s*4*450,platform=s*2400;
+  const total=adminS+incS+auditS-platform;const pb=Math.max(0.5,(platform*s)/(Math.max(1,total)/12));
+  document.getElementById('roi-v').textContent='$'+Math.max(0,Math.round(total)).toLocaleString();
+  document.getElementById('roi-ad').textContent='$'+Math.round(adminS).toLocaleString();
+  document.getElementById('roi-in').textContent='$'+Math.round(incS).toLocaleString();
+  document.getElementById('roi-au').textContent='$'+Math.round(auditS).toLocaleString();
+  document.getElementById('roi-pb').textContent=pb.toFixed(1)+' months';
+}
+
+/* ══ AI ══ */
+const aiReplies=[
+  'Based on your current data, the biggest risk is Retail Maadi at 61% — a 3-day pattern of missed morning checks indicates a systemic staffing issue. Recommend an immediate supervisor review and checklist refresh.',
+  'For a fridge temperature breach: (1) Quarantine any food stored above 4°C. (2) Log the breach with timestamp. (3) Contact your food safety officer immediately. (4) Document corrective action. This breach is already logged as SHA-signed record WIF-3.',
+  'Corrective action plan for Retail Maadi: (1) Supervisor site visit today. (2) Staff re-briefing on morning check procedure. (3) Add a supervisor check-in requirement for first 2 weeks. (4) Set AI alert if any morning check is missed for 2 consecutive days.',
+  'معايير HACCP تشمل: تحليل المخاطر (HA)، نقاط التحكم الحرجة (CCP)، الحدود الحرجة، المراقبة، الإجراءات التصحيحية، التحقق، والتوثيق. تدعم منصة Ready or Not جميع هذه المتطلبات مع تصدير بصيغة PDF.',
+];
+let aiIdx=0,aiLoading=false;
+function aiQ(el){document.getElementById('ai-inp').value=el.textContent;sendAI();}
+function sendAI(){
+  if(aiLoading)return;
+  const inp=document.getElementById('ai-inp');const text=inp.value.trim();if(!text)return;
+  inp.value='';aiLoading=true;
+  const msgs=document.getElementById('ai-msgs');
+  const um=document.createElement('div');um.className='msg m-user';um.textContent=text;msgs.appendChild(um);
+  const typing=document.createElement('div');typing.className='msg m-ai';
+  typing.innerHTML='<span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>';
+  msgs.appendChild(typing);msgs.scrollTop=msgs.scrollHeight;
+  document.getElementById('ai-btn').disabled=true;
+  setTimeout(()=>{
+    msgs.removeChild(typing);
+    const rm=document.createElement('div');rm.className='msg m-ai';rm.textContent=aiReplies[aiIdx%aiReplies.length];aiIdx++;
+    msgs.appendChild(rm);msgs.scrollTop=msgs.scrollHeight;
+    aiLoading=false;document.getElementById('ai-btn').disabled=false;
+  },1500);
+}
+
+/* ══ SCREEN NAVIGATION ══ */
+function goScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id==='s-frontline-flow')ffReset();
+  if(id==='s-terminal')startTerminalClock();
+}
+
+/* ══ TERMINAL SIMULATOR ══ */
+const scenarioTitles=[
+  {t:'Central Kitchen',s:'Station idle · Awaiting tap',st:'sg',sl:'Ready'},
+  {t:'Authenticating…',s:'Badge #A-0041 · Reading NFC',st:'sb2',sl:'Auth'},
+  {t:'Kitchen Opening',s:'In progress · tap items',st:'sa',sl:'Active'},
+  {t:'Report Issue',s:'Temperature out of range',st:'sr',sl:'Alert'},
+  {t:'⚠ CRITICAL',s:'Fridge #3 · 9.2°C breach',st:'sr',sl:'CRITICAL'},
+  {t:'Shift Complete',s:'8/8 done · sign-off ready',st:'sg',sl:'Done'},
+];
+function loadScenario(idx,btn){
+  document.querySelectorAll('.scenario-btn').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  document.querySelectorAll('.t-panel').forEach(p=>p.classList.remove('active'));
+  const panel=document.getElementById('tp-'+idx);
+  if(panel)panel.classList.add('active');
+  const ti=scenarioTitles[idx]||scenarioTitles[0];
+  const et=document.getElementById('td-screen-title');
+  const es=document.getElementById('td-screen-sub');
+  const eb=document.getElementById('td-status-badge');
+  if(et)et.textContent=ti.t;
+  if(es)es.textContent=ti.s;
+  if(eb){eb.className='status '+ti.st;eb.innerHTML='<span class="sdot"></span>'+ti.sl;}
+  if(idx===2)tp2Done=0;
+}
+let tp2Done=0;
+function termCheck(i){
+  const box=document.getElementById('tcb'+i);
+  const txt=document.getElementById('tct'+i);
+  const dot=document.getElementById('tp2-d'+i);
+  if(box&&!box.classList.contains('done')){
+    box.classList.add('done');box.textContent='✓';
+    if(txt)txt.classList.add('done');
+    if(dot)dot.style.background='var(--green)';
+    tp2Done++;
+    const pg=document.getElementById('tp2-prog');
+    if(pg)pg.textContent=tp2Done+' / 6';
+    if(tp2Done>=6)setTimeout(()=>loadScenario(5,document.getElementById('sc-btn-5')),700);
+  }
+}
+function selIssue(el){document.querySelectorAll('.t-ic-btn').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');}
+function issueSubmit(btn){btn.textContent='✓ Alert sent · Supervisor notified';btn.style.background='var(--green)';setTimeout(()=>loadScenario(4,document.getElementById('sc-btn-4')),1500);}
+const termSizes={compact:'200px',standard:'240px',rich:'300px'};
+function setTermSize(size,btn){
+  document.querySelectorAll('.tst').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  const frame=document.getElementById('t-device-frame');
+  if(frame)frame.style.width=termSizes[size]||'240px';
+}
+function startTerminalClock(){
+  const el=document.getElementById('td-time');
+  if(!el)return;
+  function tick(){const n=new Date();if(el)el.textContent=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');}
+  tick();
+}
+
+/* ══ FRONTLINE SHIFT FLOW ══ */
+let ffStep=0,ffClDone=0;
+function ffReset(){ffStep=0;ffClDone=0;updateFF();}
+function ffGo(i){if(i<=ffStep){ffStep=i;updateFF();}}
+function ffDone(i){ffStep=Math.max(ffStep,i+1);updateFF();}
+function updateFF(){
+  for(let i=0;i<7;i++){
+    const s=document.getElementById('ffs-'+i);
+    const c=document.getElementById('ffc-'+i);
+    if(!s||!c)continue;
+    s.classList.remove('active','done');
+    if(i<ffStep){s.classList.add('done');c.textContent='✓';}
+    else if(i===ffStep){s.classList.add('active');c.textContent=i+1;}
+    else{c.textContent=i+1;}
+  }
+  document.querySelectorAll('.ff-step-panel').forEach((p,i)=>p.classList.toggle('active',i===ffStep));
+  const pct=Math.round((ffStep/6)*100);
+  const bar=document.getElementById('ff-bar');
+  const pctEl=document.getElementById('ff-pct');
+  if(bar)bar.style.width=pct+'%';
+  if(pctEl)pctEl.textContent=pct+'%';
+}
+function ffClockIn(el){
+  el.innerHTML='<div style="font-size:16px;margin-bottom:3px">✅</div><div style="font-size:10px;font-weight:700;color:var(--green)">Clocked in · 09:41</div><div style="font-size:9px;color:var(--t2);margin-top:2px">Ahmed M. · GPS logged</div>';
+  el.style.borderStyle='solid';el.style.borderColor='rgba(34,197,94,.4)';el.style.background='rgba(34,197,94,.08)';
+  setTimeout(()=>ffDone(0),1000);
+}
+function ffCheckItem(row,idx){
+  const ck=row.querySelector('.cl-ck');const txt=row.querySelector('.cl-txt');
+  if(ck&&!ck.classList.contains('done')){
+    ck.classList.add('done');ck.textContent='✓';
+    if(txt)txt.classList.add('done');
+    ffClDone++;
+    const prog=document.getElementById('ff-cl-prog');
+    const bar=document.getElementById('ff-cl-bar');
+    if(prog)prog.textContent=ffClDone+' / 8';
+    if(bar)bar.style.width=(ffClDone/8*100)+'%';
+    if(ffClDone>=8){
+      const btn=document.getElementById('ff-cl-next-btn');
+      if(btn){btn.disabled=false;btn.style.opacity='1';btn.textContent='All done → next step';}
+    }
+  }
+}
+function ffSignOff(el){
+  el.id='';
+  el.innerHTML='<div style="font-size:9px;color:var(--green)">✓ Signed · Ahmed M. · 16:01</div>';
+  el.style.borderStyle='solid';el.style.borderColor='rgba(34,197,94,.4)';
+  const sup=document.getElementById('ff-sup-signoff');
+  if(sup){
+    sup.style.opacity='1';sup.style.background='rgba(0,201,167,.08)';sup.style.border='1px solid rgba(0,201,167,.25)';sup.style.cursor='pointer';
+    sup.innerHTML='<div style="font-size:9px;color:var(--accent);font-weight:700">✓ Countersigned — Tarek S. (Supervisor)</div><div style="font-size:8px;color:var(--t3);margin-top:2px">NFC tap · 16:03</div>';
+    setTimeout(()=>ffDone(5),900);
+  }
+}
+
+</script>
+
+
+</body></html>
