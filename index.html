@@ -92,6 +92,75 @@ html.light .ac-b{background:#EFF6FF}
 .mini-phone.size-standard{width:255px}
 .mini-phone.size-rich{width:310px}
 
+
+/* ── WEB / MOBILE VIEW TOGGLE ── */
+.view-toggle{
+  display:flex;align-items:center;background:var(--bg-card2);
+  border:1.5px solid var(--bd-color);border-radius:8px;
+  padding:3px;gap:2px;
+}
+.vtb{
+  padding:5px 12px;border-radius:6px;font-size:11px;font-weight:600;
+  cursor:pointer;border:none;background:transparent;
+  color:var(--tx-secondary);transition:all .15s;
+  display:flex;align-items:center;gap:5px;
+}
+.vtb.active{background:var(--blue);color:#fff;box-shadow:0 1px 4px rgba(26,86,219,.4)}
+.vtb:hover:not(.active){background:var(--bg-card);color:var(--tx-primary)}
+
+/* Mobile overlay frame */
+.mobile-overlay{
+  display:none;position:fixed;inset:0;z-index:300;
+  background:rgba(0,0,0,.75);backdrop-filter:blur(6px);
+  align-items:center;justify-content:center;
+}
+.mobile-overlay.visible{display:flex}
+.mobile-frame{
+  width:390px;
+  height:844px;
+  max-height:92vh;
+  background:#000;
+  border-radius:44px;
+  border:8px solid #1a1a1a;
+  box-shadow:0 0 0 2px #333,0 40px 80px rgba(0,0,0,.8);
+  overflow:hidden;
+  position:relative;
+  display:flex;flex-direction:column;
+}
+.mf-notch{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:120px;height:32px;
+  background:#000;border-radius:0 0 20px 20px;
+  z-index:10;display:flex;align-items:center;justify-content:center;
+}
+.mf-camera{width:10px;height:10px;border-radius:50%;background:#1a1a1a;border:2px solid #333}
+.mf-status{background:#0a0a0a;padding:14px 24px 8px;display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.8);font-weight:500;flex-shrink:0}
+.mf-body{flex:1;overflow-y:auto;background:#fff;scrollbar-width:none}
+.mf-body::-webkit-scrollbar{display:none}
+.mf-close{
+  position:absolute;top:12px;right:12px;
+  width:32px;height:32px;border-radius:50%;
+  background:rgba(0,0,0,.5);border:none;
+  color:#fff;font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  z-index:20;
+}
+.mf-close:hover{background:rgba(0,0,0,.8)}
+.mf-home-bar{background:#000;height:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mf-home-pill{width:120px;height:4px;background:rgba(255,255,255,.3);border-radius:2px}
+
+/* Mobile app content */
+.mob-app{background:#F3F6FB;min-height:100%;font-family:"Segoe UI",system-ui,sans-serif}
+.mob-topbar{background:#fff;padding:12px 16px;border-bottom:1px solid #E5E7EB;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.mob-metric{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:14px;margin:0 12px 10px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.mob-card{background:#fff;border-radius:12px;margin:0 12px 10px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden}
+.mob-card-header{padding:12px 14px;border-bottom:1px solid #F3F4F6;display:flex;align-items:center;justify-content:space-between}
+.mob-section{font-size:11px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.5px;padding:14px 16px 6px}
+.mob-alert{padding:12px 14px;border-left:3px solid;display:flex;gap:10px;border-bottom:1px solid #F3F4F6}
+.mob-nav{background:#fff;border-top:1px solid #E5E7EB;display:flex;padding:6px 0 2px;position:sticky;bottom:0}
+.mob-nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px;color:#9CA3AF;cursor:pointer;padding:4px 0}
+.mob-nav-btn.active{color:#1A56DB}
+
 /* ── THEME TOGGLE BUTTON ── */
 .theme-toggle{
   width:64px;height:32px;border-radius:16px;
@@ -119,7 +188,7 @@ html.light .tgi-moon{opacity:.4}
 html.light .tgi-sun{opacity:.9}
 html{height:100%}
 body{font-family:"Inter","Segoe UI",system-ui,sans-serif;background:var(--gray50);color:var(--gray800);font-size:13px;height:100vh;overflow:hidden;display:flex;flex-direction:column}
-.screen{display:none;flex-direction:column;height:100vh}
+.screen{display:none;flex-direction:column;height:100vh;background:#0B1829}
 .screen.active{display:flex}
 
 /* ── LOGO SVG inline ── */
@@ -274,7 +343,7 @@ body{font-family:"Inter","Segoe UI",system-ui,sans-serif;background:var(--gray50
 .fi-label{display:block;font-size:11px;font-weight:600;color:rgba(255,255,255,.5);margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}
 .fi{width:100%;background:var(--bg-input);border:1.5px solid var(--bd-color2);border-radius:8px;padding:10px 12px;color:var(--tx-primary);font-size:13px;outline:none;font-family:inherit;transition:border .15s}
 .fi:focus{border-color:var(--teal)}
-.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
 .role-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:11px;text-align:center;cursor:pointer;transition:all .15s}
 .role-card:hover,.role-card.sel{border-color:#00C9A7;background:rgba(0,201,167,.1)}
 .rc-icon{font-size:18px;margin-bottom:4px}
@@ -488,19 +557,19 @@ body{font-family:"Inter","Segoe UI",system-ui,sans-serif;background:var(--gray50
 .fs-sub{font-size:10px;color:rgba(255,255,255,.3)}
 .ff-right{flex:1;overflow-y:auto;display:flex;flex-direction:column;background:#0d1929}
 .ff-step-panel{display:none;animation:fi .2s ease;flex:1;flex-direction:column;padding:20px 24px;overflow-y:auto}
-.ff-step-panel.active{display:flex}
+.ff-step-panel.active{display:flex;flex-direction:column;overflow-y:auto;padding:20px 28px 20px}
 .ff-step-title{font-size:18px;font-weight:700;color:#fff;margin-bottom:4px}
 .ff-step-sub{font-size:13px;color:rgba(255,255,255,.45);margin-bottom:16px;line-height:1.55}
-.ff-content-row{display:flex;gap:24px;align-items:flex-start;flex:1;min-height:0}
-.mini-phone{width:255px;background:var(--gray900);border-radius:28px;border:3px solid var(--gray700);box-shadow:0 24px 48px rgba(0,0,0,.5);overflow:hidden;flex-shrink:0;align-self:flex-start}
-.mp-status{background:#000;padding:7px 16px 4px;display:flex;justify-content:space-between;font-size:9px;color:rgba(255,255,255,.7)}
-.mp-header{background:#1F2937;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.1)}
-.mp-body{padding:10px;overflow-y:auto;scrollbar-width:thin;background:var(--gray900);max-height:420px}
-.mp-footer{background:#000;display:flex;border-top:1px solid rgba(255,255,255,.1);padding:6px 0 3px}
-.mp-nav{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:7px;color:rgba(255,255,255,.4);cursor:pointer}
+.ff-content-row{display:flex;gap:24px;align-items:flex-start;flex:1;min-height:0;overflow:hidden}
+.mini-phone{width:416px;height:754px;background:var(--gray900);border-radius:36px;border:3px solid rgba(255,255,255,.15);box-shadow:0 32px 64px rgba(0,0,0,.6);overflow:hidden;flex-shrink:0;display:flex;flex-direction:column;align-self:flex-start}
+.mp-status{background:#000;padding:10px 22px 6px;display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.7)}
+.mp-header{background:#1F2937;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.1)}
+.mp-body{padding:13px;overflow-y:auto;scrollbar-width:thin;background:var(--gray900);flex:1;min-height:0}
+.mp-footer{background:#000;display:flex;border-top:1px solid rgba(255,255,255,.1);padding:10px 0 6px}
+.mp-nav{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:rgba(255,255,255,.4);cursor:pointer}
 .mp-nav.act{color:var(--teal)}
-.ff-info{flex:1;display:flex;flex-direction:column;gap:12px;min-width:200px;max-width:400px}
-.info-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:16px}
+.ff-info{flex:1;display:flex;flex-direction:column;gap:12px;min-width:220px;max-width:380px;overflow-y:auto}
+.info-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:16px;flex:1}
 
 /* AI CHAT */
 .chat-shell{display:flex;flex-direction:column;height:460px;background:var(--bg-card);border:1.5px solid var(--bd-color);border-radius:12px;overflow:hidden;box-shadow:var(--app-shadow)}
@@ -650,6 +719,7 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer}
     <div class="pstat"><div class="pstat-val">100%</div><div class="pstat-lbl">Digital audit records from day one</div></div>
     <div class="pstat"><div class="pstat-val">2.1mo</div><div class="pstat-lbl">Average ROI payback period</div></div>
   </div>
+  <div style="text-align:center;padding:10px 0 16px;font-size:11px;color:rgba(255,255,255,.2);letter-spacing:.5px;font-weight:600">Powered by <span style="color:rgba(255,255,255,.35);font-weight:700;letter-spacing:1px">YOUXEL</span></div>
 
 </div>
 </div>
@@ -680,6 +750,7 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer}
       <div style="margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);font-size:10px;color:rgba(255,255,255,.3);line-height:1.9">
         📶 Wi-Fi / LTE connected<br>🔋 Battery: 78%<br>📍 Central Kitchen · Cairo
       </div>
+      <div style="text-align:center;padding:8px 0 4px;font-size:10px;color:rgba(255,255,255,.2);letter-spacing:.3px;font-weight:500">Powered by <span style="color:rgba(255,255,255,.4);font-weight:700">YOUXEL</span></div>
     </div>
     <div class="td-right">
       <div id="t-device-frame" class="t-device" style="width:300px">
@@ -837,11 +908,12 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer}
         <div class="ff-step" id="ffs-5" onclick="ffGo(5)"><div class="fs-circle" id="ffc-5">6</div><div><div class="fs-label">Sign Off</div><div class="fs-sub">End-of-shift digital</div></div></div>
         <div class="ff-step" id="ffs-6" onclick="ffGo(6)"><div class="fs-circle" id="ffc-6">7</div><div><div class="fs-label">Audit Record</div><div class="fs-sub">Tamper-proof log</div></div></div>
       </div>
+      <div style="text-align:center;padding:8px 0 4px;font-size:10px;color:rgba(255,255,255,.2);letter-spacing:.3px;font-weight:500">Powered by <span style="color:rgba(255,255,255,.4);font-weight:700">YOUXEL</span></div>
     </div>
     <div class="ff-right">
 
       <!-- Device size selector -->
-      <div style="padding:14px 32px 0;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.07);padding-bottom:10px">
+      <div style="padding:10px 28px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.07);flex-shrink:0">
         <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.5px">Device</span>
         <button class="dsb" id="dsb-compact" onclick="setFFDevice('compact',this)">
           <span class="dsb-icon">📟</span> 4.2" Compact
@@ -878,10 +950,10 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer}
               </div>
             </div>
             <div class="mp-footer">
-              <div class="mp-nav act"><span style="font-size:15px">🏠</span><span>Home</span></div>
-              <div class="mp-nav"><span style="font-size:15px">📋</span><span>Tasks</span></div>
-              <div class="mp-nav"><span style="font-size:15px">🔔</span><span>Alerts</span></div>
-              <div class="mp-nav"><span style="font-size:15px">👤</span><span>Me</span></div>
+              <div class="mp-nav act"><span style="font-size:18px">🏠</span><span>Home</span></div>
+              <div class="mp-nav"><span style="font-size:18px">📋</span><span>Tasks</span></div>
+              <div class="mp-nav"><span style="font-size:18px">🔔</span><span>Alerts</span></div>
+              <div class="mp-nav"><span style="font-size:18px">👤</span><span>Me</span></div>
             </div>
           </div>
           <div class="ff-info">
@@ -923,7 +995,7 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer}
                 <div style="font-size:10px;color:rgba(255,255,255,.5);margin-top:2px">4 items · Safety</div>
               </div>
             </div>
-            <div class="mp-footer"><div class="mp-nav"><span style="font-size:15px">🏠</span></div><div class="mp-nav act"><span style="font-size:15px">📋</span><span>Tasks</span></div><div class="mp-nav"><span style="font-size:15px">🔔</span></div><div class="mp-nav"><span style="font-size:15px">👤</span></div></div>
+            <div class="mp-footer"><div class="mp-nav"><span style="font-size:18px">🏠</span></div><div class="mp-nav act"><span style="font-size:18px">📋</span><span>Tasks</span></div><div class="mp-nav"><span style="font-size:18px">🔔</span></div><div class="mp-nav"><span style="font-size:18px">👤</span></div></div>
           </div>
           <div class="ff-info">
             <div class="info-card">
@@ -964,7 +1036,7 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer}
                 <div class="cl-row" style="padding:7px 4px;border-bottom:none" onclick="ffCheckItem(this,7)"><div class="cl-ck" style="border-color:rgba(255,255,255,.25)"></div><div class="cl-txt" style="font-size:11px;color:rgba(255,255,255,.8)">Supervisor sign-off</div></div>
               </div>
             </div>
-            <div class="mp-footer"><div class="mp-nav"><span style="font-size:15px">🏠</span></div><div class="mp-nav act"><span style="font-size:15px">✅</span></div><div class="mp-nav"><span style="font-size:15px">🔔</span></div><div class="mp-nav"><span style="font-size:15px">👤</span></div></div>
+            <div class="mp-footer"><div class="mp-nav"><span style="font-size:18px">🏠</span></div><div class="mp-nav act"><span style="font-size:18px">✅</span></div><div class="mp-nav"><span style="font-size:18px">🔔</span></div><div class="mp-nav"><span style="font-size:18px">👤</span></div></div>
           </div>
           <div class="ff-info">
             <div class="info-card">
@@ -996,7 +1068,7 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer}
               <div style="background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.3);border-radius:6px;padding:8px;margin-bottom:7px;cursor:pointer" onclick="this.innerHTML='✓ Photo captured + GPS · 09:48';this.style.color='#00C9A7'"><div style="font-size:10px;color:rgba(139,92,246,.9)">📷 Tap to attach photo evidence</div></div>
               <button onclick="this.textContent='✓ Alert sent to supervisor';this.style.background='#057A55';setTimeout(()=>ffDone(3),1200)" style="width:100%;background:var(--red);border:none;border-radius:7px;padding:8px;color:white;font-size:11px;font-weight:600;cursor:pointer">Submit & Alert Supervisor</button>
             </div>
-            <div class="mp-footer"><div class="mp-nav"><span style="font-size:15px">🏠</span></div><div class="mp-nav act"><span style="font-size:15px">⚠</span></div><div class="mp-nav"><span style="font-size:15px">🔔</span></div><div class="mp-nav"><span style="font-size:15px">👤</span></div></div>
+            <div class="mp-footer"><div class="mp-nav"><span style="font-size:18px">🏠</span></div><div class="mp-nav act"><span style="font-size:18px">⚠</span></div><div class="mp-nav"><span style="font-size:18px">🔔</span></div><div class="mp-nav"><span style="font-size:18px">👤</span></div></div>
           </div>
           <div class="ff-info">
             <div class="info-card">
@@ -1037,7 +1109,7 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer}
               </div>
               <button onclick="this.textContent='✓ Confirmed';this.style.background='#057A55';setTimeout(()=>ffDone(4),1000)" style="width:100%;background:var(--red);border:none;border-radius:7px;padding:8px;color:white;font-size:11px;font-weight:600;cursor:pointer;margin-top:10px">Confirm action taken</button>
             </div>
-            <div class="mp-footer"><div class="mp-nav"><span style="font-size:15px">🏠</span></div><div class="mp-nav"><span style="font-size:15px">📋</span></div><div class="mp-nav act"><span style="font-size:15px">🔔</span><span>1</span></div><div class="mp-nav"><span style="font-size:15px">👤</span></div></div>
+            <div class="mp-footer"><div class="mp-nav"><span style="font-size:18px">🏠</span></div><div class="mp-nav"><span style="font-size:18px">📋</span></div><div class="mp-nav act"><span style="font-size:18px">🔔</span><span>1</span></div><div class="mp-nav"><span style="font-size:18px">👤</span></div></div>
           </div>
           <div class="ff-info">
             <div class="info-card">
@@ -1150,10 +1222,10 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer}
       <div class="role-card sel" data-role="exec" onclick="selectRole(this)"><div class="rc-icon">👔</div><div class="rc-label">Executive</div><div class="rc-sub">C-Suite / HQ</div></div>
       <div class="role-card" data-role="mgr" onclick="selectRole(this)"><div class="rc-icon">📊</div><div class="rc-label">Manager</div><div class="rc-sub">Operations</div></div>
       <div class="role-card" data-role="sup" onclick="selectRole(this)"><div class="rc-icon">👁</div><div class="rc-label">Supervisor</div><div class="rc-sub">Site lead</div></div>
-      <div class="role-card" data-role="fl" onclick="selectRole(this)"><div class="rc-icon">🦺</div><div class="rc-label">Frontline</div><div class="rc-sub">Field worker</div></div>
     </div>
     <button class="btn-login" onclick="doLogin()">Sign In →</button>
     <div style="font-size:11px;color:rgba(255,255,255,.25);text-align:center;margin-top:12px">Prototype — tap any role and sign in</div>
+  <div style="text-align:center;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:rgba(255,255,255,.2);letter-spacing:.4px;font-weight:500">Powered by <span style="color:rgba(255,255,255,.4);font-weight:700;letter-spacing:.5px">YOUXEL</span></div>
   </div>
 </div>
 
@@ -1162,7 +1234,7 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer}
 ══════════════════════════════════════ -->
 <div class="screen" id="s-app">
   <div class="topbar">
-    <div class="tb-logo-area"><img class="ck-logo" style="height:46px;object-fit:contain"></div>
+    <div class="tb-logo-area"><img class="ck-logo" style="height:46px;object-fit:contain"></div><span style="font-size:9px;font-weight:700;color:var(--tx-muted);letter-spacing:.5px;padding-left:8px;border-left:1px solid var(--bd-color);margin-left:4px">by YOUXEL</span>
     <div class="tb-mid">
       <div class="tb-search"><span style="color:var(--gray400);font-size:13px">🔍</span><input placeholder="Search sites, alerts, checklists..."></div>
       <select class="ind-sel" onchange="switchIndustry(this.value)">
@@ -1173,6 +1245,10 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer}
       </select>
     </div>
     <div class="tb-right">
+      <div class="view-toggle">
+        <button class="vtb active" id="vtb-web" onclick="setViewMode('web',this)">🖥 Web</button>
+        <button class="vtb" id="vtb-mobile" onclick="setViewMode('mobile',this)">📱 Mobile</button>
+      </div>
       <span class="role-badge rb-exec" id="role-badge">Executive</span>
       <div class="notif-btn" onclick="navTo('alerts')">🔔<div class="notif-dot"></div></div>
       <div class="avatar" id="user-avatar">JA</div>
@@ -1206,6 +1282,7 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer}
     <div class="sb-item" id="nav-roi" onclick="navTo('roi')"><span class="sb-icon">💰</span>ROI Calculator</div>
     <div class="sb-item" id="nav-settings" onclick="navTo('settings')"><span class="sb-icon">⚙</span>Settings</div>
   </nav>
+  <div style="padding:12px 16px;border-top:1px solid var(--bd-color);margin-top:auto;font-size:10px;color:var(--tx-muted);text-align:center;letter-spacing:.3px">Powered by <span style="color:var(--tx-secondary);font-weight:700">YOUXEL</span></div>
 
   <div class="main">
 
@@ -1374,10 +1451,10 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer}
             </div>
           </div>
           <div class="mp-footer">
-            <div class="mp-nav act"><span style="font-size:15px">🏠</span><span>Home</span></div>
-            <div class="mp-nav"><span style="font-size:15px">📋</span><span>Tasks</span></div>
-            <div class="mp-nav"><span style="font-size:15px">🔔</span><span>Alerts</span></div>
-            <div class="mp-nav"><span style="font-size:15px">👤</span><span>Me</span></div>
+            <div class="mp-nav act"><span style="font-size:18px">🏠</span><span>Home</span></div>
+            <div class="mp-nav"><span style="font-size:18px">📋</span><span>Tasks</span></div>
+            <div class="mp-nav"><span style="font-size:18px">🔔</span><span>Alerts</span></div>
+            <div class="mp-nav"><span style="font-size:18px">👤</span><span>Me</span></div>
           </div>
         </div>
         <div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:12px">
@@ -1725,7 +1802,7 @@ function selectRole(el){document.querySelectorAll('.role-card').forEach(c=>c.cla
 function doLogin(){goScreen('s-app');applyRole(currentRole);initSensors();initEscCountdown();calcROI();}
 function logout(){goScreen('s-login');}
 const roleMap={exec:{label:'Executive',badge:'rb-exec',av:'JA',bg:'#5B21B6'},mgr:{label:'Manager',badge:'rb-mgr',av:'NK',bg:'var(--blue)'},sup:{label:'Supervisor',badge:'rb-sup',av:'TS',bg:'var(--teal)'},fl:{label:'Frontline',badge:'rb-fl',av:'AM',bg:'var(--green)'}};
-function applyRole(role){const r=roleMap[role];const b=document.getElementById('role-badge');b.textContent=r.label;b.className='role-badge '+r.badge;const av=document.getElementById('user-avatar');av.textContent=r.av;av.style.background=r.bg;const mgr=['nav-analytics','nav-export','nav-roi','nav-onboarding'];if(role==='fl'){mgr.forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});}else{mgr.forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='';});}navTo('dashboard');}
+function applyRole(role){const r=roleMap[role];const b=document.getElementById('role-badge');b.textContent=r.label;b.className='role-badge '+r.badge;const av=document.getElementById('user-avatar');av.textContent=r.av;av.style.background=r.bg;/* all management roles see full platform */navTo('dashboard');}
 
 /* ── APP NAV ── */
 function navTo(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));const pg=document.getElementById('p-'+page);const nav=document.getElementById('nav-'+page);if(pg)pg.classList.add('active');if(nav)nav.classList.add('active');const mc=document.getElementById('main-content')||document.querySelector('.main');if(mc)mc.scrollTop=0;}
@@ -1816,16 +1893,30 @@ function sendAI(){if(aiLoading)return;const inp=document.getElementById('ai-inp'
 function setFFDevice(size, btn){
   document.querySelectorAll('.dsb').forEach(b=>b.classList.remove('active'));
   if(btn) btn.classList.add('active');
+  // Available space: viewport minus left sidebar (250px) and padding
+  const avW = window.innerWidth - 250 - 80;   // 80px for padding+scrollbar
+  const avH = window.innerHeight - 220;        // 220px for headers/titles
   const sizes={
-    compact:{w:'200px', label:'Compact Checkpoint · 4.2\" E-ink', br:'22px'},
-    standard:{w:'255px', label:'Standard · 6.0\" E-ink', br:'28px'},
-    rich:{w:'310px', label:'Rich Workflow · 10.1\" E-ink + Touch', br:'32px'}
+    compact: {w:'286px',                              h:'494px',                       br:'24px', lbl:'Compact Checkpoint · 4.2\" E-ink',          bodyFs:'11px'},
+    standard:{w:'416px',                              h:'754px',                       br:'44px', lbl:'Standard Checklist · 6.0\" E-ink',           bodyFs:'13px'},
+    rich:    {w:Math.min(avW * 0.72, 920)+'px',       h:Math.min(avH, 640)+'px',       br:'20px', lbl:'Rich Workflow Terminal · 10.1\" E-ink + Touch', bodyFs:'14px'}
   };
   const s = sizes[size] || sizes.standard;
   document.querySelectorAll('.mini-phone').forEach(p=>{
     p.style.width = s.w;
+    p.style.height = s.h;
     p.style.borderRadius = s.br;
+    const body = p.querySelector('.mp-body');
+    if(body) body.style.fontSize = s.bodyFs;
+    const hdr = p.querySelector('.mp-header');
+    if(hdr) hdr.style.padding = size==='compact' ? '8px 11px' : '14px 20px';
+    const stat = p.querySelector('.mp-status');
+    if(stat) stat.style.padding = size==='compact' ? '7px 14px 4px' : '10px 22px 5px';
+    const footer = p.querySelector('.mp-footer');
+    if(footer) footer.style.display = size==='rich' ? 'none' : 'flex';
   });
+  const lbl = document.getElementById('td-size-label');
+  if(lbl) lbl.textContent = s.lbl;
 }
 
 /* ── THEME TOGGLE ── */
@@ -1847,6 +1938,212 @@ function toggleTheme(){
   }
 })();
 
+
+/* ── VIEW MODE (Web / Mobile) ── */
+function setViewMode(mode, btn){
+  document.querySelectorAll('.vtb').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  const overlay = document.getElementById('mobile-overlay');
+  if(overlay){
+    if(mode === 'mobile') overlay.classList.add('visible');
+    else overlay.classList.remove('visible');
+  }
+}
+function closeMobileIfBg(e){
+  if(e.target === document.getElementById('mobile-overlay')){
+    setViewMode('web', document.getElementById('vtb-web'));
+  }
+}
+
+/* ── MOBILE TABS ── */
+const mobTabs = {
+  dashboard: `<div class="mob-app">
+    <div class="mob-topbar">
+      <div><div style="font-size:15px;font-weight:700;color:#111827">Dashboard</div><div style="font-size:11px;color:#6B7280">All sites · Real-time</div></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div style="width:28px;height:28px;border-radius:7px;background:#F3F4F6;border:1px solid #E5E7EB;display:flex;align-items:center;justify-content:center;font-size:13px;position:relative">🔔<div style="position:absolute;top:4px;right:4px;width:6px;height:6px;background:#E02424;border-radius:50%;border:1.5px solid #fff"></div></div>
+        <div style="width:28px;height:28px;border-radius:50%;background:#1A56DB;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff">JA</div>
+      </div>
+    </div>
+    <div style="margin:12px;background:linear-gradient(135deg,#1A56DB,#00C9A7);border-radius:16px;padding:20px;color:#fff;text-align:center">
+      <div style="font-size:11px;font-weight:600;opacity:.8;margin-bottom:6px">Overall Readiness</div>
+      <div style="font-size:52px;font-weight:900;line-height:1">87%</div>
+      <div style="font-size:12px;opacity:.75;margin-top:4px">↑ 4.2% vs last week</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 12px 10px">
+      <div class="mob-metric" style="margin:0"><div style="font-size:10px;color:#6B7280;margin-bottom:4px">Open Alerts</div><div style="font-size:22px;font-weight:700;color:#E02424">12</div><div style="font-size:10px;color:#9CA3AF">3 critical</div></div>
+      <div class="mob-metric" style="margin:0"><div style="font-size:10px;color:#6B7280;margin-bottom:4px">Checks Today</div><div style="font-size:22px;font-weight:700;color:#111827">1,284</div><div style="font-size:10px;color:#057A55">↑ 18%</div></div>
+    </div>
+    <div class="mob-section">Site Readiness</div>
+    <div class="mob-card">
+      <div style="padding:11px 14px;border-bottom:1px solid #F3F4F6"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="color:#374151">🍽 Central Kitchen</span><span style="color:#057A55;font-weight:700">96%</span></div><div style="height:5px;background:#F3F4F6;border-radius:3px;overflow:hidden"><div style="width:96%;height:100%;background:#00C9A7;border-radius:3px"></div></div></div>
+      <div style="padding:11px 14px;border-bottom:1px solid #F3F4F6"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="color:#374151">✈️ Terminal 2</span><span style="color:#057A55;font-weight:700">91%</span></div><div style="height:5px;background:#F3F4F6;border-radius:3px;overflow:hidden"><div style="width:91%;height:100%;background:#00C9A7;border-radius:3px"></div></div></div>
+      <div style="padding:11px 14px;border-bottom:1px solid #F3F4F6"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="color:#374151">🏢 HQ Facilities</span><span style="color:#C27803;font-weight:700">74%</span></div><div style="height:5px;background:#F3F4F6;border-radius:3px;overflow:hidden"><div style="width:74%;height:100%;background:#F59E0B;border-radius:3px"></div></div></div>
+      <div style="padding:11px 14px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="color:#374151">🛒 Retail Maadi</span><span style="color:#E02424;font-weight:700">61%</span></div><div style="height:5px;background:#F3F4F6;border-radius:3px;overflow:hidden"><div style="width:61%;height:100%;background:#E02424;border-radius:3px"></div></div></div>
+    </div>
+    <div class="mob-section">Alert Feed</div>
+    <div class="mob-card">
+      <div class="mob-alert" style="border-color:#E02424;background:#FFF5F5"><span style="font-size:18px">🚨</span><div><div style="font-size:12px;font-weight:600;color:#111827">Fridge #3 — Temp Breach</div><div style="font-size:11px;color:#6B7280;margin-top:2px">Central Kitchen · 47m</div></div></div>
+      <div class="mob-alert" style="border-color:#F59E0B;background:#FFFBEB;border-bottom:none"><span style="font-size:18px">⚠️</span><div><div style="font-size:12px;font-weight:600;color:#111827">Washroom B7 — Overdue</div><div style="font-size:11px;color:#6B7280;margin-top:2px">Terminal 2 · 3h 20m</div></div></div>
+    </div>
+    <div style="height:20px"></div>
+  </div>`,
+
+  alerts: `<div class="mob-app">
+    <div class="mob-topbar"><div style="font-size:15px;font-weight:700;color:#111827">Alerts</div><span style="background:#FDE8E8;color:#E02424;font-size:11px;font-weight:700;padding:3px 8px;border-radius:10px">5 open</span></div>
+    <div class="mob-section">Critical</div>
+    <div class="mob-card">
+      <div class="mob-alert" style="border-color:#E02424;background:#FFF5F5"><span style="font-size:18px">🚨</span><div style="flex:1"><div style="font-size:12px;font-weight:600;color:#111827">Fridge #3 — Temp Breach</div><div style="font-size:11px;color:#6B7280;margin-top:2px">9.2°C · Central Kitchen · 47m</div><div style="margin-top:8px;display:flex;gap:6px"><div style="background:#E02424;color:#fff;font-size:10px;font-weight:600;padding:5px 12px;border-radius:7px;cursor:pointer" onclick="this.textContent='✓ Resolved';this.style.background='#057A55'">Resolve</div><div style="background:#F3F4F6;color:#374151;font-size:10px;font-weight:600;padding:5px 12px;border-radius:7px;cursor:pointer">Escalate →</div></div></div></div>
+      <div class="mob-alert" style="border-color:#E02424;background:#FFF5F5;border-bottom:none"><span style="font-size:18px">🚨</span><div><div style="font-size:12px;font-weight:600;color:#111827">Retail Maadi — Checks Missed</div><div style="font-size:11px;color:#6B7280;margin-top:2px">4 missed · 7.5h ago</div></div></div>
+    </div>
+    <div class="mob-section">Warnings</div>
+    <div class="mob-card">
+      <div class="mob-alert" style="border-color:#F59E0B;background:#FFFBEB"><span style="font-size:18px">⚠️</span><div><div style="font-size:12px;font-weight:600;color:#111827">Washroom B7 — Overdue</div><div style="font-size:11px;color:#6B7280;margin-top:2px">3h 40m · Terminal 2</div></div></div>
+      <div class="mob-alert" style="border-color:#F59E0B;background:#FFFBEB;border-bottom:none"><span style="font-size:18px">⚠️</span><div><div style="font-size:12px;font-weight:600;color:#111827">HACCP Log Irregularity</div><div style="font-size:11px;color:#6B7280;margin-top:2px">07:30 · Central Kitchen</div></div></div>
+    </div>
+    <div style="height:20px"></div>
+  </div>`,
+
+  checks: `<div class="mob-app">
+    <div class="mob-topbar"><div style="font-size:15px;font-weight:700;color:#111827">Checklists</div><div style="background:#1A56DB;color:#fff;font-size:11px;font-weight:600;padding:6px 14px;border-radius:8px;cursor:pointer">+ New</div></div>
+    <div class="mob-section">Active (3)</div>
+    <div class="mob-card">
+      <div style="padding:12px 14px;border-bottom:1px solid #F3F4F6">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px"><div style="font-size:12px;font-weight:600;color:#111827">Kitchen Opening — HACCP</div><span style="background:#FDF6B2;color:#C27803;font-size:10px;font-weight:600;padding:2px 7px;border-radius:8px">In Progress</span></div>
+        <div style="font-size:11px;color:#6B7280;margin-bottom:7px">5 / 8 items · Ahmed M.</div>
+        <div style="height:5px;background:#F3F4F6;border-radius:3px;overflow:hidden"><div style="width:62%;height:100%;background:#F59E0B;border-radius:3px"></div></div>
+      </div>
+      <div style="padding:12px 14px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px"><div style="font-size:12px;font-weight:600;color:#111827">Gate B7 Washroom</div><span style="background:#FDE8E8;color:#E02424;font-size:10px;font-weight:600;padding:2px 7px;border-radius:8px">Overdue</span></div>
+        <div style="font-size:11px;color:#9CA3AF">0/6 items · Unassigned · 3h 20m late</div>
+      </div>
+    </div>
+    <div class="mob-section">Templates</div>
+    <div class="mob-card">
+      <div style="padding:11px 14px;border-bottom:1px solid #F3F4F6;display:flex;justify-content:space-between"><span style="font-size:12px;color:#374151">Kitchen Opening</span><span style="font-size:11px;color:#9CA3AF">8 items · Daily</span></div>
+      <div style="padding:11px 14px;border-bottom:1px solid #F3F4F6;display:flex;justify-content:space-between"><span style="font-size:12px;color:#374151">HACCP Temp Log</span><span style="font-size:11px;color:#9CA3AF">12 items · 2x daily</span></div>
+      <div style="padding:11px 14px;display:flex;justify-content:space-between"><span style="font-size:12px;color:#374151">Washroom Hourly</span><span style="font-size:11px;color:#9CA3AF">6 items · Hourly</span></div>
+    </div>
+    <div style="height:20px"></div>
+  </div>`,
+
+  sites: `<div class="mob-app">
+    <div class="mob-topbar"><div style="font-size:15px;font-weight:700;color:#111827">Sites</div><div style="background:#1A56DB;color:#fff;font-size:11px;font-weight:600;padding:6px 14px;border-radius:8px;cursor:pointer">+ Add</div></div>
+    <div class="mob-section">5 Active Sites</div>
+    <div class="mob-card">
+      <div style="padding:12px 14px;border-bottom:1px solid #F3F4F6"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:12px;font-weight:600;color:#111827">🍽 Central Kitchen</span><span style="background:#DEF7EC;color:#057A55;font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px">96%</span></div><div style="font-size:11px;color:#9CA3AF">Cairo · Food · 3 staff on duty</div></div>
+      <div style="padding:12px 14px;border-bottom:1px solid #F3F4F6"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:12px;font-weight:600;color:#111827">✈️ Terminal 2</span><span style="background:#DEF7EC;color:#057A55;font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px">91%</span></div><div style="font-size:11px;color:#9CA3AF">Cairo Int'l · Airport · 9 staff</div></div>
+      <div style="padding:12px 14px;border-bottom:1px solid #F3F4F6"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:12px;font-weight:600;color:#111827">🏢 HQ Facilities</span><span style="background:#FDF6B2;color:#C27803;font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px">74%</span></div><div style="font-size:11px;color:#9CA3AF">Downtown · Facilities · 2 staff</div></div>
+      <div style="padding:12px 14px;border-bottom:1px solid #F3F4F6"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:12px;font-weight:600;color:#111827">🛒 Retail Maadi</span><span style="background:#FDE8E8;color:#E02424;font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px">61%</span></div><div style="font-size:11px;color:#9CA3AF">Maadi · Retail · 2 staff</div></div>
+      <div style="padding:12px 14px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:12px;font-weight:600;color:#111827">🏨 Alexandria Hotel</span><span style="background:#DEF7EC;color:#057A55;font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px">89%</span></div><div style="font-size:11px;color:#9CA3AF">Alexandria · Hotel · 2 staff</div></div>
+    </div>
+    <div style="height:20px"></div>
+  </div>`,
+
+  me: `<div class="mob-app">
+    <div style="background:linear-gradient(135deg,#1A56DB,#1E429F);padding:28px 20px 20px;text-align:center">
+      <div style="width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#fff;margin:0 auto 10px">JA</div>
+      <div style="font-size:16px;font-weight:700;color:#fff">Youssef Al-Rashid</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.7);margin-top:3px">Executive · All Sites</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px">
+      <div class="mob-metric" style="margin:0;text-align:center"><div style="font-size:22px;font-weight:700;color:#00C9A7">87%</div><div style="font-size:10px;color:#6B7280;margin-top:2px">Readiness</div></div>
+      <div class="mob-metric" style="margin:0;text-align:center"><div style="font-size:22px;font-weight:700;color:#1A56DB">5</div><div style="font-size:10px;color:#6B7280;margin-top:2px">Sites Active</div></div>
+    </div>
+    <div class="mob-section">Settings</div>
+    <div class="mob-card">
+      <div style="padding:13px 14px;border-bottom:1px solid #F3F4F6;display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;color:#374151">Notifications</span><span style="font-size:12px;color:#1A56DB">On →</span></div>
+      <div style="padding:13px 14px;border-bottom:1px solid #F3F4F6;display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;color:#374151">Language</span><span style="font-size:12px;color:#1A56DB">English →</span></div>
+      <div style="padding:13px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer" onclick="setViewMode('web',document.getElementById('vtb-web'))"><span style="font-size:13px;color:#E02424">Sign Out</span><span style="font-size:12px;color:#E02424">→</span></div>
+    </div>
+    <div style="text-align:center;margin:16px;font-size:10px;color:#9CA3AF">Powered by <span style="font-weight:700;color:#6B7280">YOUXEL</span></div>
+    <div style="height:20px"></div>
+  </div>`
+};
+
+function switchMobTab(tab){
+  document.querySelectorAll('#mob-nav .mob-nav-btn').forEach((b,i)=>{
+    const tabs=['dashboard','alerts','checks','sites','me'];
+    b.classList.toggle('active', tabs[i]===tab);
+  });
+  const body = document.getElementById('mf-body');
+  if(body && mobTabs[tab]) body.innerHTML = mobTabs[tab];
+}
+
 </script>
+
+<!-- ══ MOBILE VIEW OVERLAY ══ -->
+<div class="mobile-overlay" id="mobile-overlay" onclick="closeMobileIfBg(event)">
+  <div class="mobile-frame">
+    <div class="mf-notch"><div class="mf-camera"></div></div>
+    <button class="mf-close" onclick="setViewMode('web',document.getElementById('vtb-web'))">✕</button>
+    <div class="mf-status">
+      <span>9:41</span>
+      <span style="display:flex;gap:4px;align-items:center">
+        <span style="font-size:11px">📶</span>
+        <span style="font-size:11px">🔋</span>
+        <span>87%</span>
+      </span>
+    </div>
+    <div class="mf-body" id="mf-body">
+      <!-- Dashboard mobile -->
+      <div class="mob-app" id="mob-dashboard">
+        <div class="mob-topbar">
+          <div>
+            <div style="font-size:15px;font-weight:700;color:#111827">Dashboard</div>
+            <div style="font-size:11px;color:#6B7280">All sites · Real-time</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div style="width:28px;height:28px;border-radius:7px;background:#F3F4F6;border:1px solid #E5E7EB;display:flex;align-items:center;justify-content:center;font-size:13px;position:relative">🔔<div style="position:absolute;top:4px;right:4px;width:6px;height:6px;background:#E02424;border-radius:50%;border:1.5px solid #fff"></div></div>
+            <div style="width:28px;height:28px;border-radius:50%;background:#1A56DB;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff">JA</div>
+          </div>
+        </div>
+        <!-- Readiness score -->
+        <div style="margin:12px;background:linear-gradient(135deg,#1A56DB,#00C9A7);border-radius:16px;padding:20px;color:#fff;text-align:center">
+          <div style="font-size:11px;font-weight:600;opacity:.8;margin-bottom:6px">Overall Readiness</div>
+          <div style="font-size:52px;font-weight:900;line-height:1">87%</div>
+          <div style="font-size:12px;opacity:.75;margin-top:4px">↑ 4.2% vs last week</div>
+        </div>
+        <!-- Quick stats -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 12px 10px">
+          <div class="mob-metric" style="margin:0"><div style="font-size:10px;color:#6B7280;margin-bottom:4px">Open Alerts</div><div style="font-size:22px;font-weight:700;color:#E02424">12</div><div style="font-size:10px;color:#9CA3AF">3 critical</div></div>
+          <div class="mob-metric" style="margin:0"><div style="font-size:10px;color:#6B7280;margin-bottom:4px">Checks Today</div><div style="font-size:22px;font-weight:700;color:#111827">1,284</div><div style="font-size:10px;color:#057A55">↑ 18%</div></div>
+        </div>
+        <!-- Site readiness -->
+        <div class="mob-section">Site Readiness</div>
+        <div class="mob-card">
+          <div style="padding:0">
+            <div style="padding:11px 14px;border-bottom:1px solid #F3F4F6"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="color:#374151">🍽 Central Kitchen</span><span style="color:#057A55;font-weight:700">96%</span></div><div style="height:5px;background:#F3F4F6;border-radius:3px;overflow:hidden"><div style="width:96%;height:100%;background:#00C9A7;border-radius:3px"></div></div></div>
+            <div style="padding:11px 14px;border-bottom:1px solid #F3F4F6"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="color:#374151">✈️ Terminal 2</span><span style="color:#057A55;font-weight:700">91%</span></div><div style="height:5px;background:#F3F4F6;border-radius:3px;overflow:hidden"><div style="width:91%;height:100%;background:#00C9A7;border-radius:3px"></div></div></div>
+            <div style="padding:11px 14px;border-bottom:1px solid #F3F4F6"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="color:#374151">🏢 HQ Facilities</span><span style="color:#C27803;font-weight:700">74%</span></div><div style="height:5px;background:#F3F4F6;border-radius:3px;overflow:hidden"><div style="width:74%;height:100%;background:#F59E0B;border-radius:3px"></div></div></div>
+            <div style="padding:11px 14px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="color:#374151">🛒 Retail Maadi</span><span style="color:#E02424;font-weight:700">61%</span></div><div style="height:5px;background:#F3F4F6;border-radius:3px;overflow:hidden"><div style="width:61%;height:100%;background:#E02424;border-radius:3px"></div></div></div>
+          </div>
+        </div>
+        <!-- Critical alerts -->
+        <div class="mob-section">Critical Alerts</div>
+        <div class="mob-card">
+          <div class="mob-alert" style="border-color:#E02424;background:#FFF5F5">
+            <span style="font-size:18px">🚨</span>
+            <div><div style="font-size:12px;font-weight:600;color:#111827">Fridge #3 — Temp Breach 9.2°C</div><div style="font-size:11px;color:#6B7280">Central Kitchen · 47m unresolved</div><div style="margin-top:7px;display:flex;gap:6px"><div style="background:#E02424;color:#fff;font-size:10px;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer">Resolve</div><div style="background:#F3F4F6;color:#374151;font-size:10px;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer">Escalate</div></div></div>
+          </div>
+          <div class="mob-alert" style="border-color:#F59E0B;background:#FFFBEB">
+            <span style="font-size:18px">⚠️</span>
+            <div><div style="font-size:12px;font-weight:600;color:#111827">Washroom B7 — Overdue</div><div style="font-size:11px;color:#6B7280">Terminal 2 · 3h 20m</div></div>
+          </div>
+        </div>
+        <div style="height:20px"></div>
+      </div>
+    </div>
+    <div class="mob-nav" id="mob-nav">
+      <div class="mob-nav-btn active" onclick="switchMobTab('dashboard')"><span style="font-size:20px">📊</span>Dashboard</div>
+      <div class="mob-nav-btn" onclick="switchMobTab('alerts')"><span style="font-size:20px">🚨</span>Alerts</div>
+      <div class="mob-nav-btn" onclick="switchMobTab('checks')"><span style="font-size:20px">✅</span>Checks</div>
+      <div class="mob-nav-btn" onclick="switchMobTab('sites')"><span style="font-size:20px">🏢</span>Sites</div>
+      <div class="mob-nav-btn" onclick="switchMobTab('me')"><span style="font-size:20px">👤</span>Me</div>
+    </div>
+    <div class="mf-home-bar"><div class="mf-home-pill"></div></div>
+  </div>
+</div>
+
 </body>
 </html>
